@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>人造太阳 · 把 1 亿度装进甜甜圈</title>
+<meta name="description" content="一次关于可控核聚变的科幻漫游：从 1 克燃料的能量，到 EAST 的 1066 秒，再到 2030 年代的聚变发电。"/>
+<meta name="theme-color" content="#04050a"/>
+<link rel="stylesheet" href="css/main.css"/>
+</head>
+<body class="is-booting">
+
+<!-- ===== BOOT ===== -->
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-logo"><span></span><i></i><b></b></div>
+    <div class="boot-title">FUSION<em>/</em>DECK<span class="boot-ver">v1.0</span></div>
+    <div class="boot-log" id="boot-log"></div>
+    <div class="boot-bar"><i id="boot-bar"></i></div>
+    <div class="boot-skip">点击任意处跳过</div>
+  </div>
+</div>
+
+<!-- ===== BACKGROUND FX ===== -->
+<canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+<div class="fx grain" aria-hidden="true"></div>
+<div class="fx scanlines" aria-hidden="true"></div>
+<div class="fx vignette" aria-hidden="true"></div>
+<div class="fx warp" id="warp" aria-hidden="true"></div>
+<div class="fx edge-ticks" aria-hidden="true"></div>
+
+<!-- ===== HUD ===== -->
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="brand-mark"><i></i></span>
+    <span class="brand-text">FUSION<em>/</em>DECK</span>
+    <span class="brand-sub">HEFEI · CN · 2026</span>
+  </div>
+  <div class="hud-right">
+    <div class="sys"><span class="dot"></span><span id="sys-text">PLASMA STABLE</span></div>
+    <button class="hbtn" id="btn-sound" type="button" title="声音（M）" aria-label="切换声音">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>
+    </button>
+    <button class="hbtn" id="btn-grid" type="button" title="总览（O）" aria-label="打开总览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+    </button>
+    <button class="hbtn" id="btn-full" type="button" title="全屏（F）" aria-label="全屏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="dotnav" id="dotnav" aria-label="幻灯片导航"></nav>
+
+<div class="section-label" id="section-label">00 / 序章</div>
+<div class="progress"><i id="progress-bar"></i></div>
+<div class="pager"><b id="pager-cur">01</b><span>/</span><em id="pager-total">09</em></div>
+<div class="hint" id="hint"><span class="hint-arrow">→</span> 点击任意处 · 或按 → 继续</div>
+
+<!-- ===== DECK ===== -->
+<main id="deck">
+
+  <!-- 0 COVER -->
+  <section class="slide slide-cover" data-title="序章" data-section="序章">
+    <canvas id="hero-gl" class="hero-gl" aria-hidden="true"></canvas>
+    <div class="cover-glow" aria-hidden="true"></div>
+    <div class="cover-wrap">
+      <div class="kicker reveal" style="--d:150">2026 · 前沿科普漫游 <span class="kicker-line"></span> FUSION ENERGY</div>
+      <h1 class="cover-title">
+        <span class="ct-line reveal" style="--d:260"><span class="ct-ghost" aria-hidden="true">人造太阳</span><span class="ct-main">人造太阳</span></span>
+        <span class="ct-sub reveal" style="--d:430">BUILD A <i>SUN</i></span>
+      </h1>
+      <p class="cover-lead reveal" style="--d:560">把 1 亿摄氏度，装进一个甜甜圈。<br/>2025 年 1 月 20 日，合肥。<br/>一团比太阳核心还热 6 倍的等离子体，稳稳燃烧了 <b>1066 秒</b>。</p>
+      <div class="cover-actions reveal" style="--d:700">
+        <button class="btn btn-primary" type="button" data-goto="1"><span>开始漫游</span><i>→</i></button>
+        <button class="btn btn-ghost" type="button" data-goto="4">直接看 1066 秒</button>
+      </div>
+      <div class="cover-mark reveal" style="--d:860">
+        <span>点击任意处继续</span><span class="cover-mark-line"></span><span>9 SLIDES · 约 6 分钟</span>
+      </div>
+    </div>
+    <div class="cover-hud" aria-hidden="true">
+      <span class="ch ch-tl"></span><span class="ch ch-tr"></span><span class="ch ch-bl"></span><span class="ch ch-br"></span>
+      <div class="cover-coord">31.82°N 117.23°E<br/>EAST · HEFEI</div>
+      <div class="cover-energy">E = mc²</div>
+    </div>
+  </section>
+
+  <!-- 1 ENERGY -->
+  <section class="slide" data-title="燃料" data-section="燃料">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="kicker reveal">01 / 燃料 <span class="kicker-line"></span> ENERGY DENSITY</div>
+        <h2 class="s-title reveal" style="--d:100">一小勺燃料，<em>一万吨煤</em></h2>
+        <p class="s-lead reveal" style="--d:200">聚变把两个轻原子核挤成一个更重的核，损失的那一点点质量，会按 <b>E=mc²</b> 变成能量。太阳烧的，就是这个。同样 1 公斤，聚变燃料的能量是标准煤的一万多倍。</p>
+      </div>
+      <div class="energy-grid">
+        <div class="bars reveal" style="--d:320" id="bars">
+          <div class="bar bar-coal">
+            <div class="bar-value"><b data-num="8.1" data-dec="1">0</b><span>度电</span></div>
+            <div class="bar-track"><i data-h="5"></i></div>
+            <div class="bar-name">标准煤<small>1 kg · 29 MJ</small></div>
+          </div>
+          <div class="bar bar-oil">
+            <div class="bar-value"><b data-num="12.8" data-dec="1">0</b><span>度电</span></div>
+            <div class="bar-track"><i data-h="7.5"></i></div>
+            <div class="bar-name">汽油<small>1 kg · 46 MJ</small></div>
+          </div>
+          <div class="bar bar-uranium">
+            <div class="bar-value"><b data-num="2280" data-dec="0">0</b><span>万度电</span></div>
+            <div class="bar-track"><i data-h="82"></i></div>
+            <div class="bar-name">铀-235 裂变<small>1 kg · 82 TJ</small></div>
+          </div>
+          <div class="bar bar-fusion">
+            <div class="bar-value"><b data-num="9390" data-dec="0">0</b><span>万度电</span></div>
+            <div class="bar-track"><i data-h="100"></i></div>
+            <div class="bar-name">氘氚聚变<small>1 kg · 338 TJ</small></div>
+          </div>
+          <div class="bars-axis">对数刻度 LOG₁₀</div>
+        </div>
+        <aside class="energy-side">
+          <div class="stat-card reveal" style="--d:440">
+            <div class="stat-tag">海水里的答案</div>
+            <div class="stat-big">1 <small>升</small></div>
+            <p>海水中的氘，聚变释放的能量约等于 <b>300 升汽油</b>。地球上的海水，够人类用上数十亿年。</p>
+          </div>
+          <div class="stat-card reveal" style="--d:520">
+            <div class="stat-tag">一次反应</div>
+            <div class="stat-big">17.6 <small>MeV</small></div>
+            <p>氘 + 氚 → 氦 + 中子。中子带走了 80% 的能量，它没有电荷，磁场也拦不住。</p>
+          </div>
+          <p class="footnote reveal" style="--d:600">数据按 D-T 反应 17.6 MeV/次、标准煤 29 MJ/kg 估算，取近似值。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 PRINCIPLE -->
+  <section class="slide" data-title="原理" data-section="原理">
+    <div class="wrap split">
+      <div class="col-text">
+        <div class="kicker reveal">02 / 原理 <span class="kicker-line"></span> WHY 100 MILLION</div>
+        <h2 class="s-title reveal" style="--d:100">1 亿度，<em>只是入场券</em></h2>
+        <p class="s-lead reveal" style="--d:200">两个原子核都带正电，天生互相排斥。要把它们挤到能「握手」的距离，只能靠极端的高温。太阳核心只有 1500 万度，靠的是 2000 亿亿亿吨的自身引力；地球上没有这层引力，只能把温度再拉高 6 倍。</p>
+        <div class="reaction reveal" style="--d:340">
+          <div class="r-item"><b>²H</b><span>氘</span></div>
+          <div class="r-plus">+</div>
+          <div class="r-item"><b>³H</b><span>氚</span></div>
+          <div class="r-arrow">⟶</div>
+          <div class="r-item r-he"><b>⁴He</b><span>氦 · 3.5 MeV</span></div>
+          <div class="r-item r-n"><b>n</b><span>中子 · 14.1 MeV</span></div>
+          <div class="r-energy">17.6 MeV</div>
+        </div>
+        <div class="compare reveal" style="--d:470">
+          <div class="cmp"><b>太阳</b><span>引力约束</span><em>1500 万 °C</em></div>
+          <div class="cmp"><b>地球</b><span>磁约束</span><em>1 亿 °C</em></div>
+        </div>
+        <p class="footnote reveal" style="--d:560">我们不复制太阳的质子-质子链，而是走反应截面最大的氘-氚路线：温度更低、更容易点火。</p>
+      </div>
+      <div class="col-visual sun-stage">
+        <div class="sun-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas id="sun-canvas" class="sun-canvas" aria-hidden="true"></canvas>
+        <div class="sun-tag sun-tag-a">SOLAR CORE<small>1500 °C ×10⁴</small></div>
+        <div class="sun-tag sun-tag-b">IGNITION<small>10⁸ °C</small></div>
+        <div class="temp-scale reveal" style="--d:600">
+          <div class="ts-track"><i class="ts-fill"></i><i class="ts-mark ts-sun"></i><i class="ts-mark ts-earth"></i></div>
+          <div class="ts-labels"><span>0</span><span>1500 万<small>太阳核心</small></span><span>1 亿<small>D-T 点火</small></span><span>2 亿 °C</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 TOKAMAK -->
+  <section class="slide" data-title="装置" data-section="装置">
+    <div class="wrap split split-wide">
+      <div class="col-text">
+        <div class="kicker reveal">03 / 装置 <span class="kicker-line"></span> TOKAMAK</div>
+        <h2 class="s-title reveal" style="--d:100">用磁场，<em>做一个甜甜圈</em></h2>
+        <p class="s-lead reveal" style="--d:200">1 亿度的等离子体不能碰任何东西。托卡马克用两组磁场——环向场与极向场——拧成一根螺旋的磁力线，把带电的火球悬在真空中央。它离墙只有几十厘米，却永远不会「碰壁」。</p>
+        <div class="chips reveal" style="--d:320">
+          <span class="chip">环向场线圈</span>
+          <span class="chip">极向场</span>
+          <span class="chip">真空室</span>
+          <span class="chip">偏滤器</span>
+        </div>
+        <p class="side-note reveal" style="--d:430">Tokamak 来自俄语，意思是「环形磁笼」。这里的磁场约 3.5 特斯拉，是地球磁场的 7 万倍。</p>
+      </div>
+      <div class="torus-stage reveal" style="--d:300" data-no-advance>
+        <canvas id="torus-canvas" class="torus-canvas" aria-hidden="true"></canvas>
+        <span class="tag tag-a">螺旋磁力线</span>
+        <span class="tag tag-b">真空室</span>
+        <span class="tag tag-c">环向场线圈</span>
+        <span class="drag-hint">拖动旋转 ↻</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 EAST 1066 -->
+  <section class="slide slide-east" data-title="纪录" data-section="纪录">
+    <div class="wrap">
+      <div class="kicker reveal">04 / 中国纪录 <span class="kicker-line"></span> EAST · 2025.01.20</div>
+      <div class="east-grid">
+        <div class="east-main">
+          <div class="east-num reveal" style="--d:120"><b id="east-num">0</b><span>秒</span></div>
+          <div class="east-sub reveal" style="--d:220">= 17 分 46 秒 · 1 亿 °C · 高约束模 H-mode</div>
+          <p class="s-lead reveal" style="--d:300">这不是一瞬的火花。EAST 在 5 年里放电上万次，才第一次把「1 亿度」和「1000 秒」写进同一张实验记录。稳态，才是聚变发电的入场券。</p>
+          <div class="east-facts reveal" style="--d:400">
+            <div><small>装置</small><b>EAST 全超导托卡马克</b></div>
+            <div><small>地点</small><b>合肥 · 科学岛</b></div>
+            <div><small>模式</small><b>高约束模 H-mode</b></div>
+            <div><small>意义</small><b>验证稳态运行可行性</b></div>
+          </div>
+        </div>
+        <div class="scope reveal" style="--d:260">
+          <div class="scope-head"><span>PLASMA DIAGNOSTIC</span><i class="live"></i></div>
+          <canvas id="scope-canvas" class="scope-canvas" aria-hidden="true"></canvas>
+          <div class="scope-meta"><span>Te / keV</span><span>Ip / MA</span><span>t / s</span></div>
+        </div>
+      </div>
+      <div class="record-strip reveal" style="--d:520">
+        <div class="rec"><small>2021.05</small><b>1.2 亿 °C</b><span>持续 101 秒</span></div>
+        <div class="rec"><small>2021.12</small><b>1056 秒</b><span>长脉冲运行</span></div>
+        <div class="rec"><small>2023.04</small><b>403 秒</b><span>高约束模</span></div>
+        <div class="rec rec-hot"><small>2025.01</small><b>1066 秒</b><span>1 亿 °C 高约束模</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 GLOBE -->
+  <section class="slide" data-title="世界" data-section="世界">
+    <div class="wrap split">
+      <div class="col-text">
+        <div class="kicker reveal">05 / 世界 <span class="kicker-line"></span> THE RACE</div>
+        <h2 class="s-title reveal" style="--d:100">35 个国家，<em>一场接力</em></h2>
+        <p class="s-lead reveal" style="--d:200">聚变没有孤胆英雄。ITER 由 35 国共建，中国的 EAST / BEST、美国的 SPARC、民营公司的紧凑装置，正在不同路线上同时逼近「点火」。</p>
+        <div class="prog-list reveal" style="--d:320">
+          <div class="prog-row"><b>ITER</b><span>法国 · 卡达拉舍</span><em>2034 氘-氘 / 2039 氘-氚 · 目标 Q=10</em></div>
+          <div class="prog-row"><b>BEST</b><span>中国 · 合肥</span><em>2027 建成 · 2030 前后演示发电</em></div>
+          <div class="prog-row"><b>SPARC</b><span>美国 · 波士顿</span><em>2027 首次等离子体 · 目标 Q&gt;1</em></div>
+          <div class="prog-row"><b>Helion</b><span>美国 · 埃弗里特</span><em>2028 向微软交付 50 MW</em></div>
+          <div class="prog-row"><b>HL-3</b><span>中国 · 成都</span><em>2025 双亿度 · 三乘积 10²⁰</em></div>
+        </div>
+        <p class="footnote reveal" style="--d:460">计划来自各机构公开时间表；聚变工程延期，是这条路上最熟悉的风景。</p>
+      </div>
+      <div class="globe-stage reveal" style="--d:280">
+        <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
+        <div class="globe-legend"><i></i> 合肥 · 全球聚变网络</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 CHALLENGES -->
+  <section class="slide" data-title="难题" data-section="难题">
+    <div class="wrap">
+      <div class="s-head center">
+        <div class="kicker reveal">06 / 难题 <span class="kicker-line"></span> THREE HARD DOORS</div>
+        <h2 class="s-title reveal" style="--d:100">太阳，<em>没那么好养</em></h2>
+        <p class="s-lead reveal" style="--d:200">把火球点着是一回事，让它连续、稳定、便宜地烧上几十年，是另外三回事。</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal" style="--d:320">
+          <div class="card-no">01</div>
+          <div class="card-icon">
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 30c10-18 20-18 30 0s20 18 30 0 20-18 30 0" opacity=".35"/><path d="M4 30c10 18 20 18 30 0s20-18 30 0 20 18 30 0" opacity=".8"/><circle cx="60" cy="30" r="3"/></svg>
+          </div>
+          <h3>稳定性</h3>
+          <p>等离子体像一锅被磁场拎着的沸汤。它会抖动、会撕裂，也会突然把能量甩到墙上。控制它，需要毫秒级的实时反馈。</p>
+          <div class="card-stat">ELM · 撕裂模 · 破裂</div>
+        </article>
+        <article class="card reveal" style="--d:420">
+          <div class="card-no">02</div>
+          <div class="card-icon">
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.2"><g opacity=".7"><circle cx="24" cy="20" r="3"/><circle cx="44" cy="20" r="3"/><circle cx="64" cy="20" r="3"/><circle cx="84" cy="20" r="3"/><circle cx="34" cy="38" r="3"/><circle cx="54" cy="38" r="3"/><circle cx="74" cy="38" r="3"/><circle cx="94" cy="38" r="3"/></g><path d="M84 20l14-10" stroke-width="2"/><circle cx="100" cy="8" r="2.4" fill="currentColor"/></svg>
+          </div>
+          <h3>材料</h3>
+          <p>14.1 MeV 的中子没有电荷，磁场拦不住。它穿过第一壁，把原子撞离原位。钨、低活化钢，都要在「中子雨」里活几十年。</p>
+          <div class="card-stat">14.1 MeV · 10²⁶ n/m²</div>
+        </article>
+        <article class="card reveal" style="--d:520">
+          <div class="card-no">03</div>
+          <div class="card-icon">
+            <svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="34" cy="30" r="14"/><circle cx="34" cy="30" r="3" fill="currentColor"/><path d="M48 30h20" stroke-dasharray="3 4"/><path d="M68 22l14-6M68 30h16M68 38l14 6" opacity=".6"/><path d="M96 30a10 10 0 11-10-10" opacity=".8"/></svg>
+          </div>
+          <h3>氚自持</h3>
+          <p>氚的半衰期只有 12.3 年，自然界几乎不存在。必须让中子轰击锂-6，一边烧一边造，把自己喂饱。</p>
+          <div class="card-stat">⁶Li + n → ³H + ⁴He</div>
+        </article>
+      </div>
+      <p class="cards-note reveal" style="--d:620">这三道门，决定了聚变是「永远还要 30 年」，还是「下一个十年」。</p>
+    </div>
+  </section>
+
+  <!-- 7 TIMELINE -->
+  <section class="slide" data-title="路线" data-section="路线">
+    <div class="wrap">
+      <div class="s-head center">
+        <div class="kicker reveal">07 / 路线 <span class="kicker-line"></span> ROADMAP</div>
+        <h2 class="s-title reveal" style="--d:100">2030s：<em>点亮第一盏灯</em></h2>
+        <p class="s-lead reveal" style="--d:200">从「能烧」到「能发电」，中间隔着材料、氚循环和一座真正的电厂。</p>
+      </div>
+      <div class="timeline">
+        <i class="tl-beam" aria-hidden="true"></i>
+        <div class="tl reveal" style="--d:260"><b class="tl-year">2025</b><span class="tl-title">EAST · 1066 秒</span><span class="tl-desc">1 亿 °C 高约束模稳态运行</span></div>
+        <div class="tl reveal" style="--d:340"><b class="tl-year">2027</b><span class="tl-title">BEST 建成</span><span class="tl-desc">SPARC 首次等离子体；氘氚燃烧实验启动</span></div>
+        <div class="tl reveal" style="--d:420"><b class="tl-year">2030</b><span class="tl-title">第一盏灯</span><span class="tl-desc">聚变发电演示；Helion 向微软交付 50 MW</span></div>
+        <div class="tl reveal" style="--d:500"><b class="tl-year">2034</b><span class="tl-title">ITER 氘-氘</span><span class="tl-desc">研究运行开始，目标 500 MW / Q=10</span></div>
+        <div class="tl reveal" style="--d:580"><b class="tl-year">2039</b><span class="tl-title">ITER 氘-氚</span><span class="tl-desc">全功率燃烧等离子体运行</span></div>
+        <div class="tl reveal" style="--d:660"><b class="tl-year">2050s</b><span class="tl-title">商业电站</span><span class="tl-desc">聚变进入电网（愿景）</span></div>
+      </div>
+      <blockquote class="quote reveal" style="--d:740">
+        <p>「有望在 2030 年前后，看到核聚变点亮的第一盏灯。」</p>
+        <cite>—— 2026 核聚变能科技与产业大会</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 8 END -->
+  <section class="slide slide-end" data-title="尾声" data-section="尾声">
+    <canvas id="sunset-canvas" class="sunset-canvas" aria-hidden="true"></canvas>
+    <div class="wrap end-wrap">
+      <div class="kicker reveal">08 / 尾声 <span class="kicker-line"></span> THE SECOND SUNRISE</div>
+      <h2 class="end-title reveal" style="--d:120">这一次，太阳会为人类<br/><em>升起第二次</em></h2>
+      <p class="end-lead reveal" style="--d:280">海水里的氘，锂里造出的氚，一个用磁场编成的甜甜圈。<br/>我们正在把一颗恒星，变成基础设施。</p>
+      <div class="end-actions reveal" style="--d:420">
+        <button class="btn btn-primary" type="button" data-goto="0"><span>重新漫游</span><i>↺</i></button>
+        <button class="btn btn-ghost" type="button" data-goto="4">再看一次 1066 秒</button>
+      </div>
+      <div class="credits reveal" style="--d:560">
+        资料：中国科学院合肥物质科学研究院 · ITER Organization · Commonwealth Fusion Systems · 中核集团 · 2026 核聚变能科技与产业大会<br/>
+        本页为科普演示，数值取公开资料近似值。
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== OVERVIEW ===== -->
+<div class="overview" id="overview" aria-hidden="true">
+  <div class="ov-head"><span>DECK INDEX</span><button class="ov-close" id="ov-close" type="button" aria-label="关闭">✕</button></div>
+  <div class="ov-grid" id="ov-grid"></div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<script id="vs-src" type="x-shader/x-vertex">
+attribute vec2 aPos;
+void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
+</script>
+<script id="fs-src" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+
+float hash21(vec2 p){
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float noise(vec2 p){
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float fbm(vec2 p){
+  float v = 0.0;
+  float a = 0.5;
+  for(int i = 0; i < 4; i++){
+    v += a * noise(p);
+    p *= 2.03;
+    a *= 0.5;
+  }
+  return v;
+}
+mat2 rot2(float a){
+  float c = cos(a);
+  float s = sin(a);
+  return mat2(c, -s, s, c);
+}
+float sdTorus(vec3 p, vec2 t){
+  vec2 q = vec2(length(p.xz) - t.x, p.y);
+  return length(q) - t.y;
+}
+float map(vec3 p){
+  p.xz = rot2(uTime * 0.15) * p.xz;
+  float d = sdTorus(p, vec2(1.02, 0.30));
+  d += 0.013 * sin(p.x * 7.0 + uTime * 2.0) * sin(p.y * 9.0 - uTime * 1.3) * sin(p.z * 7.0 + uTime * 1.7);
+  return d;
+}
+vec3 calcNormal(vec3 p){
+  vec2 e = vec2(0.002, 0.0);
+  return normalize(vec3(
+    map(p + e.xyy) - map(p - e.xyy),
+    map(p + e.yxy) - map(p - e.yxy),
+    map(p + e.yyx) - map(p - e.yyx)
+  ));
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  float t = uTime;
+  vec3 ro = vec3(sin(t * 0.18) * 4.7, 1.15 + sin(t * 0.21) * 0.45, cos(t * 0.18) * 4.7);
+  vec3 ta = vec3(0.0, 0.0, 0.0);
+  vec3 ww = normalize(ta - ro);
+  vec3 uu = normalize(cross(vec3(0.0, 1.0, 0.0), ww));
+  vec3 vv = cross(ww, uu);
+  vec3 rd = normalize(uv.x * uu + uv.y * vv + 1.7 * ww);
+
+  float glow = 0.0;
+  float hit = 0.0;
+  vec3 p = ro;
+  for(int i = 0; i < 76; i++){
+    float d = map(p);
+    glow += 0.0024 / (0.016 + d * d * 10.0);
+    if(glow > 4.0) glow = 4.0;
+    if(d < 0.0025){ hit = 1.0; break; }
+    p += rd * max(d * 0.7, 0.015);
+    if(length(p - ro) > 11.0) break;
+  }
+
+  vec3 col = vec3(0.0);
+  if(hit > 0.5){
+    vec3 n = calcNormal(p);
+    float fres = pow(1.0 - max(dot(n, -rd), 0.0), 2.2);
+    float band = 0.5 + 0.5 * sin(p.y * 9.0 + p.x * 5.0 + t * 1.6);
+    vec3 base = mix(vec3(1.0, 0.18, 0.62), vec3(0.18, 0.86, 1.0), band);
+    col += base * (0.20 + 0.80 * fres);
+    col += vec3(1.0, 0.9, 1.0) * pow(fres, 6.0) * 0.45;
+  }
+
+  vec3 gcol = mix(vec3(1.0, 0.2, 0.65), vec3(0.16, 0.85, 1.0), 0.5 + 0.5 * sin(uv.x * 2.4 + t * 0.5));
+  col += gcol * pow(max(glow, 0.0) * 0.42, 1.3) * 0.55;
+
+  float neb = fbm(uv * 2.0 + vec2(t * 0.015, t * 0.01));
+  col += vec3(0.10, 0.05, 0.22) * pow(neb, 3.0) * 0.7;
+
+  vec2 sp = uv * 70.0;
+  vec2 id = floor(sp);
+  vec2 gv = fract(sp) - 0.5;
+  float h = hash21(id);
+  if(h > 0.965){
+    float tw = 0.55 + 0.45 * sin(t * 2.5 + h * 30.0);
+    col += vec3(0.75, 0.9, 1.0) * smoothstep(0.10, 0.0, length(gv)) * tw * 0.8;
+  }
+
+  col = 1.0 - exp(-col * 0.9);
+  float vig = smoothstep(1.5, 0.25, length(uv * vec2(0.9, 1.0)));
+  col *= 0.35 + 0.65 * vig;
+  col += vec3(0.01, 0.02, 0.04);
+  gl_FragColor = vec4(col, 1.0);
+}
+</script>
+<script src="js/visuals.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>

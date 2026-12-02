@@ -1,0 +1,10 @@
+# 浏览器调试 profile（headless Chrome 运行时生成）
+.chrome-profile/
+
+# 截图验收产物（可用 tools/shot.mjs 重新生成）
+shots/
+
+# 系统 / 编辑器杂项
+Thumbs.db
+.DS_Store
+*.log
