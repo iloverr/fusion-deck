@@ -13,7 +13,7 @@
 | 点击任意处 / → / Space / 滚轮 / 左右滑动 | 下一页 |
 | ← / PageUp | 上一页 |
 | O 或右上网格按钮 | 打开 9 页总览（点击卡片跳转） |
-| M 或右上喇叭按钮 | 环境音开关（默认关，浏览器要求先交互） |
+| M 或右上喇叭按钮 | 音效开关（默认关，浏览器要求先交互；开启后翻页/悬停/点击/计数都有声音） |
 | F | 全屏 |
 | Esc | 关闭总览 |
 | 拖拽第 4 页甜甜圈 | 手动旋转装置视角 |
@@ -38,9 +38,11 @@ Commonwealth Fusion Systems、中核集团、2026 核聚变能科技与产业大
 - `index.html` — 页面结构 + 内联 WebGL 光线步进 shader（封面甜甜圈）
 - `css/main.css` — 全部样式、3D 翻页、HUD、总览、移动端适配
 - `js/core.js` — 翻页状态机、开机 boot、键盘/滚轮/触摸、总览、光标、音效
+- `js/audio.js` — WebAudio 声音引擎：翻页/悬停/点击/计数/开机/点火音效 + 12 页和弦环境层
 - `js/visuals.js` — canvas 视觉层：星野、封面 WebGL、太阳、托卡马克、示波器、地球、夕阳
 - `tools/shot.mjs` — headless Chrome 逐页截图（CDP）
 - `tools/act.mjs` — 交互回归（点击/键盘/滚轮/总览）
+- `tools/audio-check.mjs` — 音效验证（输出电平逐页采样）
 
 ## 本地验收
 

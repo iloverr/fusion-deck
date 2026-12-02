@@ -36,6 +36,7 @@
     btnSound: D.getElementById("btn-sound"),
     btnFull: D.getElementById("btn-full"),
     sysText: D.getElementById("sys-text"),
+    audioHint: D.getElementById("audio-hint"),
     cursor: D.getElementById("cursor"),
     cursorRing: D.getElementById("cursor-ring")
   };
@@ -68,113 +69,33 @@
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 
   /* ---------------- sound ---------------- */
-  var Sound = (function () {
-    var ctx = null, master = null, on = false, nbuf = null;
-    var AC = window.AudioContext || window.webkitAudioContext;
-
-    function ensure() {
-      if (ctx || !AC) { return; }
-      try { ctx = new AC(); } catch (e) { ctx = null; return; }
-      master = ctx.createGain();
-      master.gain.value = 0.0001;
-      master.connect(ctx.destination);
-
-      var o1 = ctx.createOscillator();
-      o1.type = "sine";
-      o1.frequency.value = 55;
-      var o2 = ctx.createOscillator();
-      o2.type = "triangle";
-      o2.frequency.value = 82.5;
-      o2.detune.value = 7;
-      var lp = ctx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 340;
-      lp.Q.value = 2.2;
-      var dg = ctx.createGain();
-      dg.gain.value = 0.032;
-      o1.connect(lp);
-      o2.connect(lp);
-      lp.connect(dg);
-      dg.connect(master);
-      o1.start();
-      o2.start();
-
-      var lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.06;
-      var lg = ctx.createGain();
-      lg.gain.value = 150;
-      lfo.connect(lg);
-      lg.connect(lp.frequency);
-      lfo.start();
-
-      var o3 = ctx.createOscillator();
-      o3.type = "sine";
-      o3.frequency.value = 329.6;
-      var g3 = ctx.createGain();
-      g3.gain.value = 0.006;
-      o3.connect(g3);
-      g3.connect(master);
-      o3.start();
-    }
-
-    function noise() {
-      if (nbuf) { return nbuf; }
-      var len = Math.floor(ctx.sampleRate * 0.6);
-      nbuf = ctx.createBuffer(1, len, ctx.sampleRate);
-      var d = nbuf.getChannelData(0);
-      for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
-      return nbuf;
-    }
-
-    function whoosh() {
-      if (!on || !ctx) { return; }
-      try {
-        var src = ctx.createBufferSource();
-        src.buffer = noise();
-        var bp = ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.setValueAtTime(420, ctx.currentTime);
-        bp.frequency.exponentialRampToValueAtTime(2600, ctx.currentTime + 0.34);
-        bp.Q.value = 1.2;
-        var g = ctx.createGain();
-        g.gain.setValueAtTime(0.0001, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-        src.connect(bp);
-        bp.connect(g);
-        g.connect(master);
-        src.start();
-        src.stop(ctx.currentTime + 0.55);
-      } catch (err) {}
-    }
-
-    function toggle() {
-      ensure();
-      if (!ctx) { return false; }
-      on = !on;
-      try {
-        if (ctx.state === "suspended") { ctx.resume(); }
-        var t = ctx.currentTime;
-        master.gain.cancelScheduledValues(t);
-        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), t);
-        master.gain.linearRampToValueAtTime(on ? 0.5 : 0.0001, t + (on ? 1.2 : 0.5));
-      } catch (err) {}
-      if (on) { whoosh(); }
-      return on;
-    }
-
-    return { toggle: toggle, whoosh: whoosh, isOn: function () { return on; } };
-  })();
+  /* 声音引擎在 js/audio.js（window.FusionAudio），这里只做轻量适配 */
+  var Sound = window.FusionAudio || {
+    toggle: function () { return false; },
+    start: function () { return false; },
+    stop: function () {},
+    whoosh: function () {}, hover: function () {}, click: function () {},
+    tick: function () {}, bootTick: function () {}, bootDone: function () {},
+    setSlide: function () {}, sunrise: function () {}, ignite: function () {},
+    zap: function () {}, isOn: function () { return false; },
+    pref: function () { return false; }, level: function () { return 0; },
+    state: function () { return { on: false, ctx: "none", slide: 0 }; }
+  };
 
   /* ---------------- counters ---------------- */
   function countUp(node, target, dec, dur) {
     var from = 0;
     var t0 = performance.now();
+    var tickAt = -1;
     function frame(t) {
       var p = Math.min(1, (t - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
       var v = from + (target - from) * e;
       node.textContent = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+      if (Sound.isOn() && p < 1) {
+        var step = Math.floor(p * 18);
+        if (step !== tickAt) { tickAt = step; Sound.tick(); }
+      }
       if (p < 1) { requestAnimationFrame(frame); }
     }
     requestAnimationFrame(frame);
@@ -216,6 +137,7 @@
 
   /* ---------------- navigation ---------------- */
   function goTo(i) {
+    var dir = i > current ? 1 : -1;
     i = clamp(i, 0, total - 1);
     if (i === current) { return; }
     for (var k = 0; k < total; k++) {
@@ -251,7 +173,8 @@
     D.title = "人造太阳 · " + title + " | " + (i + 1) + "/" + total;
 
     if (window.FX && window.FX.setSlide) { window.FX.setSlide(i); }
-    if (!lowPower) { Sound.whoosh(); }
+    Sound.setSlide(i);
+    if (!lowPower) { Sound.whoosh(dir); }
     runSlideEffects(slides[i]);
     if (!started) {
       started = true;
@@ -278,6 +201,7 @@
     var h = parseInt((location.hash || "").replace("#", ""), 10);
     if (!isNaN(h) && h >= 1 && h <= total) { target = h - 1; }
     goTo(target);
+    Sound.bootDone();
   }
 
   var LINES = [
@@ -298,6 +222,7 @@
         p.innerHTML = "› " + text + " <b>OK</b>";
         el.bootLog.appendChild(p);
         if (el.bootBar) { el.bootBar.style.width = Math.round(((idx + 1) / LINES.length) * 100) + "%"; }
+        Sound.bootTick(idx);
       }, 260 + idx * 300);
       bootTimers.push(tm);
     });
@@ -516,6 +441,54 @@
       el.btnSound.classList.toggle("is-on", !!on);
       el.btnSound.setAttribute("aria-pressed", on ? "true" : "false");
     }
+    if (on && el.audioHint) { el.audioHint.classList.add("is-off"); }
+  }
+
+  /* ---------------- sound wiring ---------------- */
+  function initSound() {
+    if (el.btnSound && Sound.pref()) {
+      el.btnSound.classList.add("is-on");
+      el.btnSound.setAttribute("aria-pressed", "true");
+    }
+    if (el.audioHint) {
+      if (Sound.pref()) {
+        el.audioHint.classList.add("is-off");
+      } else {
+        setTimeout(function () { el.audioHint.classList.add("is-off"); }, 9000);
+      }
+    }
+    /* 首次交互时，如果用户上次开着声音，就自动恢复（浏览器要求手势） */
+    var armed = false;
+    function arm() {
+      if (armed) { return; }
+      armed = true;
+      if (Sound.pref() && !Sound.isOn()) {
+        var ok = Sound.start();
+        if (ok && el.btnSound) {
+          el.btnSound.classList.add("is-on");
+          el.btnSound.setAttribute("aria-pressed", "true");
+        }
+      }
+    }
+    D.addEventListener("pointerdown", arm, { passive: true });
+    D.addEventListener("keydown", arm);
+
+    var hoverAt = 0;
+    D.addEventListener("pointerover", function (e) {
+      if (!Sound.isOn()) { return; }
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      if (!t.closest(".btn,.hbtn,.dotnav button,.ov-card,.card,[data-goto],.law-orb")) { return; }
+      var n = Date.now();
+      if (n - hoverAt < 80) { return; }
+      hoverAt = n;
+      Sound.hover();
+    });
+    D.addEventListener("click", function (e) {
+      if (!Sound.isOn()) { return; }
+      var t = e.target;
+      if (t && t.closest && t.closest("button,.btn,.hbtn,.ov-card,.dotnav button,[data-goto]")) { Sound.click(); }
+    }, true);
   }
 
   /* ---------------- init ---------------- */
@@ -525,6 +498,7 @@
     bindEvents();
     initCursor();
     initTilt();
+    initSound();
     if (el.progressBar) { el.progressBar.style.width = (1 / total) * 100 + "%"; }
     if (el.pagerCur) { el.pagerCur.textContent = "01"; }
     bootRun();
@@ -536,7 +510,8 @@
       index: function () { return current; },
       total: total,
       finishBoot: bootFinish,
-      isBooted: function () { return booted; }
+      isBooted: function () { return booted; },
+      sound: Sound
     };
   }
 
