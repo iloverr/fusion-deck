@@ -1,6 +1,6 @@
 /* ============================================================
    visuals.js - canvas / WebGL engines for "BUILD A SUN"
-   starfield (always) + hero raymarch + sun + torus + scope + globe + sunset
+   starfield (always) + hero raymarch + sun + torus + laser + scope + globe + trend + sunset
    ============================================================ */
 (function () {
   "use strict";
@@ -830,6 +830,289 @@
     return { draw: draw, resize: resize };
   }
 
+  /* ---------------- slide 4: inertial confinement ---------------- */
+  function makeLaser() {
+    var cv = D.getElementById("laser-canvas");
+    if (!cv) { return null; }
+    var ctx = cv.getContext("2d");
+    var w = 0, h = 0, enter = 0;
+
+    function resize() {
+      var r = fitCanvas(cv, ctx, 2);
+      w = r.w; h = r.h;
+    }
+
+    function draw(t) {
+      if (!w) { resize(); }
+      if (!enter) { enter = t; }
+      var lit = clamp((t - enter) / 1.1, 0, 1);
+      var cx = w * 0.5, cy = h * 0.5;
+      var R = Math.min(w, h) * 0.43;
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+
+      /* target chamber haze */
+      var haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.3);
+      haze.addColorStop(0, rgba(255, 210, 130, 0.10 * lit));
+      haze.addColorStop(0.35, rgba(120, 90, 255, 0.09));
+      haze.addColorStop(1, "rgba(20,10,60,0)");
+      ctx.fillStyle = haze;
+      ctx.fillRect(0, 0, w, h);
+
+      /* chamber shell */
+      ctx.strokeStyle = rgba(95, 242, 255, 0.15);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+      ctx.setLineDash([2, 10]);
+      ctx.strokeStyle = rgba(95, 242, 255, 0.09);
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.8, 0, 6.283); ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* laser ports */
+      var N = 24, i, ang, px, py;
+      for (i = 0; i < N; i++) {
+        ang = (i / N) * 6.283 + t * 0.06;
+        px = cx + Math.cos(ang) * R * 0.985;
+        py = cy + Math.sin(ang) * R * 0.985;
+        ctx.strokeStyle = rgba(95, 242, 255, 0.28 * lit);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(px - Math.cos(ang) * 7, py - Math.sin(ang) * 7);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+      }
+
+      /* main beams: bundles of 3 converging on the target */
+      for (i = 0; i < 8; i++) {
+        ang = (i / 8) * 6.283 + 0.39;
+        var ca = Math.cos(ang), sa = Math.sin(ang);
+        var baseX = cx + ca * R * 0.95;
+        var baseY = cy + sa * R * 0.95;
+        for (var b = -1; b <= 1; b++) {
+          var offx = -sa * b * 7 + ca * (b === 0 ? 0 : 2);
+          var offy = ca * b * 7 + sa * (b === 0 ? 0 : 2);
+          var ox = baseX + offx, oy = baseY + offy;
+          var grad = ctx.createLinearGradient(ox, oy, cx, cy);
+          grad.addColorStop(0, "rgba(120,250,255,0)");
+          grad.addColorStop(0.4, rgba(120, 250, 255, (b === 0 ? 0.2 : 0.1) * lit));
+          grad.addColorStop(1, rgba(255, 238, 180, (b === 0 ? 0.6 : 0.32) * lit));
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = b === 0 ? 1.7 : 1;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.stroke();
+
+          if (b === 0) {
+            var ph = (t * 0.55 + i * 0.125) % 1;
+            var bx = ox + (cx - ox) * ph;
+            var by = oy + (cy - oy) * ph;
+            ctx.fillStyle = rgba(205, 250, 255, 0.85 * lit);
+            ctx.beginPath(); ctx.arc(bx, by, 2, 0, 6.283); ctx.fill();
+          }
+        }
+      }
+
+      /* shot cycle: implosion ring contracting, shock wave expanding */
+      var cycle = (t % 3.2) / 3.2;
+      var imp = clamp((cycle - 0.42) / 0.5, 0, 1);
+      if (imp > 0) {
+        var ir = R * 0.34 * (1 - imp) + 3;
+        ctx.strokeStyle = rgba(120, 250, 255, (1 - imp) * 0.75 * lit);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(cx, cy, ir, 0, 6.283); ctx.stroke();
+      }
+      var shock = clamp((cycle - 0.9) / 0.1, 0, 1);
+      if (cycle > 0.9 && shock < 1) {
+        var sr = R * (0.06 + shock * 0.95);
+        ctx.strokeStyle = rgba(255, 196, 130, (1 - shock) * 0.5 * lit);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, sr, 0, 6.283); ctx.stroke();
+      }
+
+      /* hohlraum glow: a small barrel around the capsule */
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.42);
+      ctx.strokeStyle = rgba(255, 190, 120, 0.28 * lit);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * 0.11, R * 0.035, 0, 0, 6.283);
+      ctx.stroke();
+      ctx.strokeStyle = rgba(120, 250, 255, 0.3 * lit);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * 0.11, R * 0.035, 0, 0, 6.283);
+      ctx.stroke();
+      ctx.restore();
+
+      /* hot spot */
+      var flash = Math.pow(Math.max(0, 1 - Math.abs(cycle - 0.9) * 7), 2);
+      var core = R * 0.042;
+      var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, core * (5 + flash * 10));
+      cg.addColorStop(0, "rgba(255,252,236,0.95)");
+      cg.addColorStop(0.22, "rgba(255,216,140,0.55)");
+      cg.addColorStop(0.55, "rgba(255,132,80,0.16)");
+      cg.addColorStop(1, "rgba(255,80,40,0)");
+      var gr = core * (5 + flash * 10);
+      ctx.fillStyle = cg;
+      ctx.beginPath(); ctx.arc(cx, cy, gr, 0, 6.283); ctx.fill();
+
+      ctx.fillStyle = "rgba(255,255,246,0.96)";
+      ctx.beginPath(); ctx.arc(cx, cy, core * (0.75 + flash * 0.9), 0, 6.283); ctx.fill();
+
+      /* plasma sparks */
+      for (i = 0; i < 30; i++) {
+        if (hash(i * 13.3) > 0.4) { continue; }
+        var a2 = hash(i * 3.1) * 6.283 + t * (0.05 + hash(i) * 0.16);
+        var d2 = R * (0.05 + 0.3 * hash(i * 7.7)) * (0.45 + 0.55 * Math.abs(Math.sin(t * 0.7 + i)));
+        ctx.fillStyle = rgba(150, 240, 255, 0.3 * lit);
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(a2) * d2, cy + Math.sin(a2) * d2, 1.1, 0, 6.283);
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    watch(cv, resize);
+    resize();
+    return { draw: draw, resize: resize, onEnter: function () { enter = 0; } };
+  }
+
+  /* ---------------- slide 9: why now - investment curve ---------------- */
+  function makeTrend() {
+    var cv = D.getElementById("trend-canvas");
+    if (!cv) { return null; }
+    var ctx = cv.getContext("2d");
+    var w = 0, h = 0, enter = 0;
+    var DATA = [
+      [2015, 0.3], [2016, 0.5], [2017, 0.7], [2018, 1.1], [2019, 1.6],
+      [2020, 2.1], [2021, 3.1], [2022, 4.8], [2023, 6.2], [2024, 7.2],
+      [2025, 9.7], [2026, 10.4]
+    ];
+    var MARKS = [
+      [2021, "CFS 20 T"], [2022, "NIF 点火"], [2025, "BEST 开工"]
+    ];
+
+    function resize() {
+      var r = fitCanvas(cv, ctx, 2);
+      w = r.w; h = r.h;
+    }
+
+    function fx(yr, l, r) { return l + ((yr - 2015) / 11) * (r - l); }
+
+    function draw(t) {
+      if (!w) { resize(); }
+      if (!enter) { enter = t; }
+      var p = clamp((t - enter) / 2.2, 0, 1);
+      p = 1 - Math.pow(1 - p, 3);
+      var l = 36, r = 14, top = 18, bot = 20;
+      var x0 = l, x1 = w - r, y0 = h - bot, y1 = top;
+      var maxV = 12;
+      var fy = function (v) { return y0 - (v / maxV) * (y0 - y1); };
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+
+      /* grid */
+      var i;
+      ctx.font = "9px ui-monospace, monospace";
+      for (i = 0; i <= 3; i++) {
+        var v = i * 4;
+        var gy = fy(v);
+        ctx.strokeStyle = "rgba(120,200,255,0.10)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x1, gy); ctx.stroke();
+        ctx.fillStyle = "rgba(95,122,149,0.9)";
+        ctx.fillText(v === 0 ? "0" : v + "B", 4, gy + 3);
+      }
+      var years = [2015, 2019, 2022, 2026];
+      for (i = 0; i < years.length; i++) {
+        var gx = fx(years[i], x0, x1);
+        ctx.strokeStyle = "rgba(120,200,255,0.06)";
+        ctx.beginPath(); ctx.moveTo(gx, y1); ctx.lineTo(gx, y0); ctx.stroke();
+        ctx.fillStyle = "rgba(95,122,149,0.75)";
+        ctx.fillText(String(years[i]), gx - 12, y0 + 13);
+      }
+
+      /* path up to progress */
+      var segs = DATA.length - 1;
+      var upto = p * segs;
+      var pts = [];
+      for (i = 0; i <= segs; i++) {
+        if (i <= upto) { pts.push([fx(DATA[i][0], x0, x1), fy(DATA[i][1])]); }
+      }
+      if (upto < segs) {
+        var k = Math.floor(upto), f = upto - k;
+        var ax = fx(DATA[k][0], x0, x1), ay = fy(DATA[k][1]);
+        var bx = fx(DATA[k + 1][0], x0, x1), by = fy(DATA[k + 1][1]);
+        pts.push([ax + (bx - ax) * f, ay + (by - ay) * f]);
+      }
+
+      ctx.globalCompositeOperation = "lighter";
+      if (pts.length > 1) {
+        var area = ctx.createLinearGradient(0, y1, 0, y0);
+        area.addColorStop(0, "rgba(255,79,216,0.26)");
+        area.addColorStop(1, "rgba(255,79,216,0)");
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], y0);
+        for (i = 0; i < pts.length; i++) { ctx.lineTo(pts[i][0], pts[i][1]); }
+        ctx.lineTo(pts[pts.length - 1][0], y0);
+        ctx.closePath();
+        ctx.fillStyle = area;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (i = 0; i < pts.length; i++) {
+          if (i === 0) { ctx.moveTo(pts[i][0], pts[i][1]); } else { ctx.lineTo(pts[i][0], pts[i][1]); }
+        }
+        ctx.strokeStyle = "rgba(160,244,255,0.9)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(95,242,255,0.18)";
+        ctx.lineWidth = 7;
+        ctx.stroke();
+
+        var head = pts[pts.length - 1];
+        var hg = ctx.createRadialGradient(head[0], head[1], 0, head[0], head[1], 13);
+        hg.addColorStop(0, "rgba(255,255,255,0.95)");
+        hg.addColorStop(0.35, "rgba(120,250,255,0.55)");
+        hg.addColorStop(1, "rgba(95,242,255,0)");
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.arc(head[0], head[1], 13, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.98)";
+        ctx.beginPath(); ctx.arc(head[0], head[1], 2.6, 0, 6.283); ctx.fill();
+      }
+
+      /* milestone markers */
+      for (i = 0; i < MARKS.length; i++) {
+        var myr = MARKS[i][0];
+        var mf = (myr - 2015) / 11;
+        if (p < mf + 0.04) { continue; }
+        var mxp = fx(myr, x0, x1);
+        var val = 0, j;
+        for (j = 0; j < DATA.length; j++) { if (DATA[j][0] === myr) { val = DATA[j][1]; } }
+        var myp = fy(val);
+        ctx.strokeStyle = "rgba(255,79,216,0.35)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 5]);
+        ctx.beginPath(); ctx.moveTo(mxp, y1); ctx.lineTo(mxp, myp); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "rgba(255,190,235,0.95)";
+        ctx.beginPath(); ctx.arc(mxp, myp, 2.6, 0, 6.283); ctx.fill();
+        ctx.fillStyle = "rgba(255,170,225,0.85)";
+        ctx.font = "8px ui-monospace, monospace";
+        var rightSide = mxp > x1 - 78;
+        ctx.textAlign = rightSide ? "right" : "left";
+        ctx.fillText(MARKS[i][1], mxp + (rightSide ? -7 : 7), myp - 9);
+        ctx.textAlign = "left";
+      }
+
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    watch(cv, resize);
+    resize();
+    return { draw: draw, resize: resize, onEnter: function () { enter = 0; } };
+  }
+
   /* ---------------- registry / loop ---------------- */
   function register(idx, mod) {
     if (!mod) { return; }
@@ -880,9 +1163,11 @@
     hero = makeHero();
     register(2, makeSun());
     register(3, makeTorus());
-    register(4, makeScope());
-    register(5, makeGlobe());
-    register(8, makeSunset());
+    register(4, makeLaser());
+    register(5, makeScope());
+    register(6, makeGlobe());
+    register(9, makeTrend());
+    register(11, makeSunset());
     if (hero) { hero.active = false; }
     loop();
   }

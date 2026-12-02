@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>人造太阳 · 把 1 亿度装进甜甜圈</title>
-<meta name="description" content="一次关于可控核聚变的科幻漫游：从 1 克燃料的能量，到 EAST 的 1066 秒，再到 2030 年代的聚变发电。"/>
+<meta name="description" content="一次关于可控核聚变的科幻漫游：从 1 克燃料的能量，到 EAST 的 1066 秒、NIF 的激光点火，再到 2030 年代的聚变发电。12 屏，点击翻页。"/>
 <meta name="theme-color" content="#04050a"/>
 <link rel="stylesheet" href="css/main.css"/>
 </head>
@@ -14,7 +14,7 @@
 <div id="boot" class="boot">
   <div class="boot-inner">
     <div class="boot-logo"><span></span><i></i><b></b></div>
-    <div class="boot-title">FUSION<em>/</em>DECK<span class="boot-ver">v0.5</span></div>
+    <div class="boot-title">FUSION<em>/</em>DECK<span class="boot-ver">v1.0</span></div>
     <div class="boot-log" id="boot-log"></div>
     <div class="boot-bar"><i id="boot-bar"></i></div>
     <div class="boot-skip">点击任意处跳过</div>
@@ -54,7 +54,7 @@
 
 <div class="section-label" id="section-label">00 / 序章</div>
 <div class="progress"><i id="progress-bar"></i></div>
-<div class="pager"><b id="pager-cur">01</b><span>/</span><em id="pager-total">09</em></div>
+<div class="pager"><b id="pager-cur">01</b><span>/</span><em id="pager-total">12</em></div>
 <div class="hint" id="hint"><span class="hint-arrow">→</span> 点击任意处 · 或按 → 继续</div>
 <div class="audio-hint" id="audio-hint"><span>♪</span> 按 M 开启音效</div>
 
@@ -74,10 +74,10 @@
       <p class="cover-lead reveal" style="--d:560">把 1 亿摄氏度，装进一个甜甜圈。<br/>2025 年 1 月 20 日，合肥。<br/>一团比太阳核心还热 6 倍的等离子体，稳稳燃烧了 <b>1066 秒</b>。</p>
       <div class="cover-actions reveal" style="--d:700">
         <button class="btn btn-primary" type="button" data-goto="1"><span>开始漫游</span><i>→</i></button>
-        <button class="btn btn-ghost" type="button" data-goto="4">直接看 1066 秒</button>
+        <button class="btn btn-ghost" type="button" data-goto="5">直接看 1066 秒</button>
       </div>
       <div class="cover-mark reveal" style="--d:860">
-        <span>点击任意处继续</span><span class="cover-mark-line"></span><span>9 SLIDES · 约 6 分钟</span>
+        <span>点击任意处继续</span><span class="cover-mark-line"></span><span>12 SLIDES · 约 8 分钟</span>
       </div>
     </div>
     <div class="cover-hud" aria-hidden="true">
@@ -196,10 +196,47 @@
     </div>
   </section>
 
-  <!-- 4 EAST 1066 -->
+  <!-- 4 INERTIAL -->
+  <section class="slide slide-inertial" data-title="另一条路" data-section="另一条路">
+    <div class="wrap split split-wide">
+      <div class="col-text">
+        <div class="kicker reveal">04 / 另一条路 <span class="kicker-line"></span> INERTIAL CONFINEMENT</div>
+        <h2 class="s-title reveal" style="--d:100">不关进笼子，<em>直接把燃料点爆</em></h2>
+        <p class="s-lead reveal" style="--d:200">托卡马克是「慢炖」：把稀薄的等离子体长时间悬在磁场里。惯性约束是「快炒」：用世界最强的激光，从四面八方同时轰击一颗毫米级的燃料丸。表面瞬间汽化、向外喷溅，反作用力把剩下的燃料向内挤成一颗微型恒星。</p>
+        <div class="chips reveal" style="--d:320">
+          <span class="chip">192 束激光</span>
+          <span class="chip">黑腔 hohlraum</span>
+          <span class="chip">毫米级靶丸</span>
+          <span class="chip">内爆 implosion</span>
+        </div>
+        <div class="inertial-stats reveal" style="--d:440">
+          <div class="istat">
+            <small>2022.12.05 · 人类第一次「点火」</small>
+            <b>2.05 → 3.15 MJ</b>
+            <span>激光输入 → 聚变输出，目标增益 Q ≈ 1.5</span>
+          </div>
+          <div class="istat istat-hot">
+            <small>2025.10 · 最近一次复现</small>
+            <b>&gt; 2 ×</b>
+            <span>连续突破两倍增益，点火已被复现 10 次</span>
+          </div>
+        </div>
+        <p class="side-note reveal" style="--d:560">两条路不分输赢：一条奔着电站，一条先把「点火物理」验证到极致。NIF 的激光器本是为核武器研究建的，它的能量账本从来不是按发电算的。</p>
+      </div>
+      <div class="laser-stage reveal" style="--d:300" data-no-advance>
+        <canvas id="laser-canvas" class="laser-canvas" aria-hidden="true"></canvas>
+        <span class="tag tag-a">192 束激光</span>
+        <span class="tag tag-b">靶丸</span>
+        <span class="tag tag-c">向内爆缩</span>
+        <span class="drag-hint">实时内爆模拟</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 EAST 1066 -->
   <section class="slide slide-east" data-title="纪录" data-section="纪录">
     <div class="wrap">
-      <div class="kicker reveal">04 / 中国纪录 <span class="kicker-line"></span> EAST · 2025.01.20</div>
+      <div class="kicker reveal">05 / 中国纪录 <span class="kicker-line"></span> EAST · 2025.01.20</div>
       <div class="east-grid">
         <div class="east-main">
           <div class="east-num reveal" style="--d:120"><b id="east-num">0</b><span>秒</span></div>
@@ -227,11 +264,11 @@
     </div>
   </section>
 
-  <!-- 5 GLOBE -->
+  <!-- 6 GLOBE -->
   <section class="slide" data-title="世界" data-section="世界">
     <div class="wrap split">
       <div class="col-text">
-        <div class="kicker reveal">05 / 世界 <span class="kicker-line"></span> THE RACE</div>
+        <div class="kicker reveal">06 / 世界 <span class="kicker-line"></span> THE RACE</div>
         <h2 class="s-title reveal" style="--d:100">35 个国家，<em>一场接力</em></h2>
         <p class="s-lead reveal" style="--d:200">聚变没有孤胆英雄。ITER 由 35 国共建，中国的 EAST / BEST、美国的 SPARC、民营公司的紧凑装置，正在不同路线上同时逼近「点火」。</p>
         <div class="prog-list reveal" style="--d:320">
@@ -250,11 +287,11 @@
     </div>
   </section>
 
-  <!-- 6 CHALLENGES -->
+  <!-- 7 CHALLENGES -->
   <section class="slide" data-title="难题" data-section="难题">
     <div class="wrap">
       <div class="s-head center">
-        <div class="kicker reveal">06 / 难题 <span class="kicker-line"></span> THREE HARD DOORS</div>
+        <div class="kicker reveal">07 / 难题 <span class="kicker-line"></span> THREE HARD DOORS</div>
         <h2 class="s-title reveal" style="--d:100">太阳，<em>没那么好养</em></h2>
         <p class="s-lead reveal" style="--d:200">把火球点着是一回事，让它连续、稳定、便宜地烧上几十年，是另外三回事。</p>
       </div>
@@ -291,11 +328,94 @@
     </div>
   </section>
 
-  <!-- 7 TIMELINE -->
+  <!-- 8 LAWSON -->
+  <section class="slide slide-law" data-title="点火条件" data-section="点火条件">
+    <div class="wrap">
+      <div class="s-head center">
+        <div class="kicker reveal">08 / 点火条件 <span class="kicker-line"></span> LAWSON CRITERION</div>
+        <h2 class="s-title reveal" style="--d:100">三样凑够，<em>就能点火</em></h2>
+        <p class="s-lead reveal" style="--d:200">温度 T、密度 n、约束时间 τ，三者相乘要越过一道门槛——劳森判据。太阳靠 2000 亿亿亿吨的引力把三样都拉到极致；托卡马克只能靠磁场和耐心。拖动下面的滑杆，自己把一台「人造太阳」点着。</p>
+      </div>
+      <div class="law-grid">
+        <div class="law-panel reveal" style="--d:320" data-no-advance>
+          <div class="law-ring" id="law-ring">
+            <div class="law-ring-in">
+              <small>n · T · τ</small>
+              <b id="law-val">1.00</b>
+              <span>×10²¹ keV·s/m³</span>
+            </div>
+          </div>
+          <div class="law-status" id="law-status">BELOW THRESHOLD</div>
+          <div class="law-bar"><i id="law-bar-fill"></i><em></em></div>
+          <div class="law-threshold">门槛 3.0 ×10²¹</div>
+        </div>
+        <div class="law-controls reveal" style="--d:440" data-no-advance>
+          <label class="law-ctl">
+            <span class="law-head"><b>温度 T</b><em id="law-t-out">10.0 keV</em></span>
+            <input id="law-t" type="range" min="2" max="30" step="0.5" value="10" aria-label="温度"/>
+            <span class="law-scale"><i>2</i><i>30 keV</i></span>
+          </label>
+          <label class="law-ctl">
+            <span class="law-head"><b>密度 n</b><em id="law-n-out">1.0 ×10²⁰ m⁻³</em></span>
+            <input id="law-n" type="range" min="0.2" max="10" step="0.1" value="1" aria-label="密度"/>
+            <span class="law-scale"><i>0.2</i><i>10 ×10²⁰ m⁻³</i></span>
+          </label>
+          <label class="law-ctl">
+            <span class="law-head"><b>约束时间 τ</b><em id="law-d-out">1.0 s</em></span>
+            <input id="law-d" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="约束时间"/>
+            <span class="law-scale"><i>0.1</i><i>10 s</i></span>
+          </label>
+          <p class="law-formula">n · T · τ ≥ <b>3 × 10²¹</b> keV·s/m³ <span>（D-T 点火门槛，数量级近似）</span></p>
+          <p class="law-hint">把 τ 拉到 3 秒，或把密度提到 3 倍，仪表就会亮。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 WHY NOW -->
+  <section class="slide slide-why" data-title="为什么是现在" data-section="为什么是现在">
+    <div class="wrap split">
+      <div class="col-text">
+        <div class="kicker reveal">09 / 为什么是现在 <span class="kicker-line"></span> WHY NOW</div>
+        <h2 class="s-title reveal" style="--d:100">三个变量，<em>同时变好了</em></h2>
+        <p class="s-lead reveal" style="--d:200">聚变研究了七十年，为什么最近十年突然「有钱、有进度、有公司」？物理并没有突然改变，是三件工程之外的事同时拐了弯。</p>
+        <div class="why-list reveal" style="--d:320">
+          <div class="why-row">
+            <b>01</b>
+            <div>
+              <h3>高温超导</h3>
+              <p>REBCO 带材让 20 特斯拉级磁体变成可量产的商品。聚变功率密度随磁场四次方增长——磁场翻倍，同样体积的功率理论上提升 16 倍，装置就能做得更小、更快。</p>
+            </div>
+          </div>
+          <div class="why-row">
+            <b>02</b>
+            <div>
+              <h3>AI 控制</h3>
+              <p>强化学习可以在毫秒级预测等离子体的撕裂与破裂并提前躲开（2022，DeepMind × EPFL，Nature）。「控制」从老师傅的手艺，变成了可复制的算法。</p>
+            </div>
+          </div>
+          <div class="why-row">
+            <b>03</b>
+            <div>
+              <h3>资本入场</h3>
+              <p>仅过去一年，私营聚变公司又融到 25 亿美元。当投资人开始按「十年内并网」定价，工程节奏就被彻底改写了。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="trend-stage reveal" style="--d:280">
+        <div class="trend-head"><span>PRIVATE FUSION INVESTMENT</span><i class="live"></i></div>
+        <canvas id="trend-canvas" class="trend-canvas" aria-hidden="true"></canvas>
+        <div class="trend-meta"><span>累计投资额 · 十亿美元</span><span>数据：FIA 年度报告整理（示意）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 TIMELINE -->
   <section class="slide" data-title="路线" data-section="路线">
     <div class="wrap">
       <div class="s-head center">
-        <div class="kicker reveal">07 / 路线 <span class="kicker-line"></span> ROADMAP</div>
+        <div class="kicker reveal">10 / 路线 <span class="kicker-line"></span> ROADMAP</div>
         <h2 class="s-title reveal" style="--d:100">2030s：<em>点亮第一盏灯</em></h2>
         <p class="s-lead reveal" style="--d:200">从「能烧」到「能发电」，中间隔着材料、氚循环和一座真正的电厂。</p>
       </div>
@@ -315,16 +435,16 @@
     </div>
   </section>
 
-  <!-- 8 END -->
+  <!-- 11 END -->
   <section class="slide slide-end" data-title="尾声" data-section="尾声">
     <canvas id="sunset-canvas" class="sunset-canvas" aria-hidden="true"></canvas>
     <div class="wrap end-wrap">
-      <div class="kicker reveal">08 / 尾声 <span class="kicker-line"></span> THE SECOND SUNRISE</div>
+      <div class="kicker reveal">11 / 尾声 <span class="kicker-line"></span> THE SECOND SUNRISE</div>
       <h2 class="end-title reveal" style="--d:120">这一次，太阳会为人类<br/><em>升起第二次</em></h2>
       <p class="end-lead reveal" style="--d:280">海水里的氘，锂里造出的氚，一个用磁场编成的甜甜圈。<br/>我们正在把一颗恒星，变成基础设施。</p>
       <div class="end-actions reveal" style="--d:420">
         <button class="btn btn-primary" type="button" data-goto="0"><span>重新漫游</span><i>↺</i></button>
-        <button class="btn btn-ghost" type="button" data-goto="4">再看一次 1066 秒</button>
+        <button class="btn btn-ghost" type="button" data-goto="5">再看一次 1066 秒</button>
       </div>
       <div class="credits reveal" style="--d:560">
         资料：中国科学院合肥物质科学研究院 · ITER Organization · Commonwealth Fusion Systems · 中核集团 · 2026 核聚变能科技与产业大会<br/>

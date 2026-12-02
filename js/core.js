@@ -46,9 +46,12 @@
     "一小勺燃料，一万吨煤。",
     "太阳靠引力，我们靠磁场。",
     "托卡马克：悬在真空里的火。",
+    "不关进笼子，直接把燃料点爆。",
     "EAST：1066 秒，世界纪录。",
     "35 个国家的一场接力。",
     "稳定性、材料、氚自持。",
+    "nTτ：三样凑够就能点火。",
+    "超导、AI、资本：为什么是现在。",
     "2030 年代，点亮第一盏灯。",
     "太阳会为人类升起第二次。"
   ];
@@ -58,9 +61,12 @@
     "E = mc2 VERIFIED",
     "T = 1.0e8 K",
     "B = 3.5 T",
+    "192 BEAMS · 2.0 MJ",
     "SHOT 141277 · 1066s",
     "35 NATIONS ONLINE",
     "3 HARD DOORS",
+    "LAWSON · nTτ",
+    "WHY NOW",
     "ROADMAP 2030",
     "SECOND SUNRISE"
   ];
@@ -126,6 +132,7 @@
         }
       }, 160);
     }
+    if (i === 8) { lawUpdate(false); }
     if (i === 2) {
       var fill = slide.querySelector(".ts-fill");
       if (fill) {
@@ -133,6 +140,64 @@
         setTimeout(function () { fill.style.width = "50%"; }, 260);
       }
     }
+  }
+
+  /* ---------------- Lawson criterion playground (slide 8) ---------------- */
+  var law = {
+    t: D.getElementById("law-t"),
+    n: D.getElementById("law-n"),
+    d: D.getElementById("law-d"),
+    tOut: D.getElementById("law-t-out"),
+    nOut: D.getElementById("law-n-out"),
+    dOut: D.getElementById("law-d-out"),
+    val: D.getElementById("law-val"),
+    ring: D.getElementById("law-ring"),
+    status: D.getElementById("law-status"),
+    bar: D.querySelector(".law-bar"),
+    lit: false,
+    zapAt: 0
+  };
+
+  function lawUpdate(src) {
+    if (!law.t || !law.n || !law.d) { return; }
+    var T = parseFloat(law.t.value);
+    var n = parseFloat(law.n.value);
+    var tau = parseFloat(law.d.value);
+    var prod = (T * n * tau) / 10;
+    var p = clamp(prod / 3 * 100, 0, 100);
+    if (law.val) { law.val.textContent = prod.toFixed(2); }
+    if (law.tOut) { law.tOut.textContent = T.toFixed(1) + " keV"; }
+    if (law.nOut) { law.nOut.textContent = n.toFixed(1) + " ×10²⁰ m⁻³"; }
+    if (law.dOut) { law.dOut.textContent = tau.toFixed(1) + " s"; }
+    if (law.ring) { law.ring.style.setProperty("--p", p.toFixed(1)); }
+    if (law.bar) { law.bar.style.setProperty("--p", p.toFixed(1)); }
+    var lit = prod >= 3;
+    if (law.status) {
+      law.status.textContent = lit ? "IGNITION · 点火" : "BELOW THRESHOLD";
+      law.status.classList.toggle("is-lit", lit);
+    }
+    if (lit && !law.lit) { Sound.ignite(); }
+    law.lit = lit;
+    var nowMs = Date.now();
+    if (nowMs - law.zapAt > 70) {
+      law.zapAt = nowMs;
+      Sound.zap(220 + p * 6);
+    }
+    if (src && typeof Sound.hover === "function") { /* slider handled by zap */ }
+  }
+
+  function setupLaw() {
+    if (!law.t || !law.n || !law.d) { return; }
+    var inputs = [law.t, law.n, law.d];
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].addEventListener("input", function () { lawUpdate(true); });
+      inputs[i].addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      inputs[i].addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
+    }
+    if (law.ring) {
+      law.ring.addEventListener("click", function (e) { e.stopPropagation(); });
+    }
+    lawUpdate(false);
   }
 
   /* ---------------- navigation ---------------- */
@@ -384,6 +449,9 @@
       if (k === "m" || k === "M") { e.preventDefault(); toggleSound(); return; }
       if (k === "f" || k === "F") { e.preventDefault(); toggleFull(); return; }
       if (overviewOpen) { return; }
+      if (e.target && e.target.closest && e.target.closest("input[type=range]")) {
+        if (k === "ArrowRight" || k === "ArrowLeft" || k === "ArrowUp" || k === "ArrowDown" || k === " " || k === "Home" || k === "End") { return; }
+      }
       if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown") { e.preventDefault(); next(); }
       else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); prev(); }
       else if (k === "Home") { e.preventDefault(); goTo(0); }
@@ -399,6 +467,7 @@
     var wheelAt = 0;
     window.addEventListener("wheel", function (e) {
       if (!booted || overviewOpen) { return; }
+      if (e.target && e.target.closest && e.target.closest("[data-no-advance]")) { return; }
       var t = Date.now();
       if (t - wheelAt < 780) { return; }
       if (Math.abs(e.deltaY) < 16) { return; }
@@ -499,6 +568,7 @@
     initCursor();
     initTilt();
     initSound();
+    setupLaw();
     if (el.progressBar) { el.progressBar.style.width = (1 / total) * 100 + "%"; }
     if (el.pagerCur) { el.pagerCur.textContent = "01"; }
     bootRun();

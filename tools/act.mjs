@@ -37,7 +37,7 @@ fs.writeFileSync("shots/overview.png", Buffer.from(ov.data,"base64"));
 await key("Escape","Escape",27); await sleep(600);
 out.overviewClosed = !(await ev("document.getElementById('overview').classList.contains('open')"));
 await ev("Deck.goTo(0)"); await sleep(1500);
-const rect = await ev("(function(){var b=document.querySelector('[data-goto=\"4\"]');var r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};})()");
+const rect = await ev("(function(){var b=document.querySelector('[data-goto=\"5\"]');var r=b.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};})()");
 if(rect && rect.x){ await clickAt(rect.x, rect.y); await sleep(1200); out.afterGotoButton = await idx(); }
 out.errors = await ev("window.__errs||[]");
 console.log(JSON.stringify(out,null,2));
