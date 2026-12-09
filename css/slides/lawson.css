@@ -1,0 +1,74 @@
+/* slides/lawson —— 第 9 屏 点火条件 / 劳森判据 */
+/* ================= SLIDE 8: LAWSON ================= */
+.law-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:clamp(24px,4vw,60px);align-items:center;margin-top:34px;
+}
+.law-panel{
+  position:relative;padding:26px 22px 22px;text-align:center;
+  border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(6,16,28,.78),rgba(3,7,13,.5));
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+}
+.law-ring{
+  position:relative;width:min(230px,62vw);aspect-ratio:1/1;margin:0 auto;
+  border-radius:50%;
+  background:conic-gradient(from 180deg,var(--cyan) calc(var(--p,0) * 1%),rgba(120,200,255,.10) 0);
+  transition:background .35s ease;
+}
+.law-ring::after{
+  content:"";position:absolute;inset:-1px;border-radius:50%;
+  box-shadow:0 0 34px rgba(95,242,255,.16),inset 0 0 26px rgba(95,242,255,.08);
+  pointer-events:none;
+}
+.law-ring-in{
+  position:absolute;inset:11px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 50% 38%,#08141f,#03060c 72%);
+  border:1px solid rgba(95,242,255,.12);
+}
+.law-ring-in small{font-family:var(--mono);font-size:8px;letter-spacing:.24em;color:rgba(95,122,149,.9);}
+.law-ring-in b{font-family:var(--mono);font-size:clamp(30px,3vw,38px);font-weight:600;color:#eaf9ff;letter-spacing:.02em;line-height:1.05;}
+.law-ring-in span{font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;color:rgba(95,122,149,.85);}
+.law-status{
+  margin-top:16px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;
+  color:rgba(255,110,150,.8);transition:color .3s,text-shadow .3s;
+}
+.law-status.is-lit{color:var(--amber);text-shadow:0 0 16px rgba(255,200,87,.65);}
+.law-bar{position:relative;max-width:300px;height:3px;margin:14px auto 8px;background:rgba(120,200,255,.12);border-radius:2px;}
+.law-bar i{
+  position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 1%);
+  background:linear-gradient(90deg,rgba(95,242,255,.9),var(--amber));
+  box-shadow:0 0 12px rgba(95,242,255,.5);transition:width .3s ease;
+}
+.law-bar em{position:absolute;right:0;top:-4px;bottom:-4px;width:1px;background:rgba(255,79,216,.7);}
+.law-threshold{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(95,122,149,.9);}
+.law-controls{
+  display:flex;flex-direction:column;gap:20px;
+  padding:26px 24px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(6,16,28,.66),rgba(3,7,13,.42));
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);
+}
+.law-ctl{display:block;}
+.law-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.law-head b{font-size:12px;font-weight:500;letter-spacing:.08em;color:#dceeff;}
+.law-head em{font-family:var(--mono);font-size:11px;font-style:normal;color:var(--cyan);letter-spacing:.04em;}
+.law-ctl input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,rgba(95,242,255,.6),rgba(255,79,216,.5));
+}
+.law-ctl input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;
+  background:#04121b;border:2px solid var(--cyan);
+  box-shadow:0 0 14px rgba(95,242,255,.75);cursor:grab;
+}
+.law-ctl input[type=range]::-moz-range-thumb{
+  width:12px;height:12px;border-radius:50%;background:#04121b;
+  border:2px solid var(--cyan);box-shadow:0 0 14px rgba(95,242,255,.75);cursor:grab;
+}
+.law-scale{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--mono);font-size:8px;color:rgba(95,122,149,.85);letter-spacing:.08em;}
+.law-scale i{font-style:normal;}
+.law-formula{margin:4px 0 0;font-family:var(--mono);font-size:9.5px;line-height:1.8;letter-spacing:.04em;color:rgba(159,233,255,.78);}
+.law-formula b{color:var(--amber);font-weight:600;}
+.law-formula span{color:rgba(95,122,149,.85);}
+.law-hint{margin:0;font-size:11px;line-height:1.8;color:var(--muted,#8fa6bd);}

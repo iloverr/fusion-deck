@@ -1,0 +1,22 @@
+/* slides/globe —— 第 6 屏 世界 / 地球 */
+/* ================= SLIDE 5 · GLOBE ================= */
+.prog-list{margin-top:clamp(20px,3.2vh,32px);display:flex;flex-direction:column;}
+.prog-row{
+  display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto;column-gap:14px;
+  padding:10px 0;border-top:1px solid rgba(120,200,255,.1);
+  transition:.35s var(--ease);position:relative;
+}
+.prog-row:last-child{border-bottom:1px solid rgba(120,200,255,.1);}
+.prog-row::before{content:"";position:absolute;left:-14px;top:50%;width:0;height:1px;background:var(--cyan);transition:width .35s;box-shadow:0 0 10px var(--cyan);}
+.prog-row:hover{padding-left:8px;background:linear-gradient(90deg,rgba(95,242,255,.06),transparent);}
+.prog-row:hover::before{width:10px;}
+.prog-row b{grid-row:span 2;font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.06em;color:#e7f6ff;align-self:center;}
+.prog-row span{font-size:11px;color:#8ea6bf;letter-spacing:.06em;}
+.prog-row em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:#5f7a95;line-height:1.6;}
+.globe-stage{position:relative;width:min(44vw,540px);aspect-ratio:1;justify-self:center;}
+.globe-canvas{width:100%;height:100%;}
+.globe-legend{
+  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:#6a8299;display:flex;align-items:center;gap:8px;
+}
+.globe-legend i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);}

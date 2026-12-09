@@ -1,0 +1,50 @@
+/* slides/principle —— 第 3 屏 原理 / 1 亿度 */
+/* ================= SLIDE 2 · PRINCIPLE ================= */
+.reaction{
+  position:relative;display:flex;align-items:center;gap:clamp(8px,1.2vw,16px);flex-wrap:wrap;
+  margin-top:clamp(20px,3vh,32px);padding:18px 20px;
+  border:1px solid var(--line);background:rgba(8,14,26,.5);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+}
+.r-item{display:flex;flex-direction:column;align-items:center;min-width:44px;}
+.r-item b{font-family:var(--mono);font-size:clamp(17px,1.5vw,23px);font-weight:400;color:#eafcff;letter-spacing:.02em;line-height:1.2;}
+.r-item span{font-size:8px;letter-spacing:.1em;color:var(--dim-2);white-space:nowrap;}
+.r-plus,.r-arrow{font-family:var(--mono);color:var(--cyan);font-size:15px;opacity:.8;}
+.r-he b{color:#ffd166;}
+.r-n b{color:var(--magenta);}
+.r-energy{
+  margin-left:auto;padding:4px 8px;border:1px solid rgba(255,200,87,.4);
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--amber);
+  white-space:nowrap;
+}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.cmp{
+  position:relative;padding:14px 16px;border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(16,26,46,.6),rgba(6,10,18,.2));
+  display:flex;flex-direction:column;gap:2px;
+}
+.cmp::after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--cyan);opacity:.6;}
+.cmp b{font-size:11px;letter-spacing:.2em;color:#8fb9d9;font-weight:500;}
+.cmp span{font-size:9px;letter-spacing:.16em;color:var(--dim-2);font-family:var(--mono);}
+.cmp em{font-style:normal;font-family:var(--mono);font-size:clamp(16px,1.5vw,21px);color:#fff;letter-spacing:-.02em;}
+.sun-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(360px,52vh,560px);}
+.sun-canvas{width:clamp(240px,28vw,380px);aspect-ratio:1;position:relative;z-index:2;filter:drop-shadow(0 0 60px rgba(255,120,40,.3));}
+.sun-rings{position:absolute;top:50%;left:50%;width:clamp(280px,32vw,430px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:1;pointer-events:none;}
+.sun-rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,150,60,.2);}
+.sun-rings i:nth-child(1){animation:spin 26s linear infinite;border-top-color:rgba(95,242,255,.5);border-left-color:transparent;}
+.sun-rings i:nth-child(2){inset:-9%;border-style:dashed;border-color:rgba(255,79,216,.18);animation:spin 40s linear infinite reverse;}
+.sun-rings i:nth-child(3){inset:9%;border-color:rgba(255,200,87,.22);}
+.sun-tag{position:absolute;z-index:3;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:#ffcf8a;padding-left:10px;border-left:1px solid rgba(255,200,87,.5);}
+.sun-tag small{display:block;color:#7d92a8;font-size:8px;letter-spacing:.14em;}
+.sun-tag-a{left:0;top:16%;}
+.sun-tag-b{right:0;bottom:24%;text-align:right;padding-left:0;padding-right:10px;border-left:0;border-right:1px solid rgba(95,242,255,.5);color:#9be9ff;}
+.temp-scale{width:clamp(260px,30vw,400px);margin-top:clamp(22px,3.4vh,40px);}
+.ts-track{position:relative;height:2px;background:linear-gradient(90deg,rgba(255,150,60,.15),rgba(255,200,87,.6),rgba(95,242,255,.8),rgba(255,79,216,.7));}
+.ts-fill{position:absolute;left:0;top:-1px;height:4px;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45));filter:blur(1px);}
+.ts-mark{position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%);background:#04050a;border:1px solid #fff;box-shadow:0 0 12px currentColor;}
+.ts-sun{left:7.5%;color:#ffb347;}
+.ts-earth{left:50%;color:var(--cyan);box-shadow:0 0 18px var(--cyan);}
+.ts-labels{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim-2);}
+.ts-labels span{display:flex;flex-direction:column;gap:2px;}
+.ts-labels span:nth-child(2),.ts-labels span:nth-child(3){align-items:center;text-align:center;color:#9db4ca;}
+.ts-labels small{font-size:7.5px;color:#5a7088;letter-spacing:.14em;}

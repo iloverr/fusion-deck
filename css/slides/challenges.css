@@ -1,0 +1,31 @@
+/* slides/challenges —— 第 7 屏 难题 / 三张卡片 */
+/* ================= SLIDE 6 · CHALLENGES ================= */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(24px,5vh,58px);}
+.card{
+  position:relative;padding:clamp(20px,2.3vw,34px);
+  border:1px solid rgba(120,200,255,.15);
+  background:linear-gradient(155deg,rgba(20,32,56,.55),rgba(5,9,17,.55));
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform .2s var(--ease-soft),border-color .4s,background .4s;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(320px 220px at var(--mx,50%) var(--my,50%),rgba(95,242,255,.16),transparent 65%);
+}
+.card:hover{border-color:rgba(95,242,255,.42);}
+.card:hover::before{opacity:1;}
+.card-no{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(95,242,255,.6);}
+.card-icon{height:70px;margin:18px 0 8px;color:var(--cyan);display:flex;align-items:center;}
+.card-icon svg{width:100%;height:100%;}
+.card h3{margin:0;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:.02em;color:#f2fbff;}
+.card p{margin:12px 0 16px;font-size:12.5px;line-height:1.9;color:#93a9c1;font-weight:300;min-height:6.4em;}
+.card-stat{
+  padding-top:12px;border-top:1px solid rgba(120,200,255,.14);
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#5f7d99;
+}
+.cards-note{
+  margin:clamp(18px,3vh,30px) 0 0;text-align:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#5f7a95;
+}

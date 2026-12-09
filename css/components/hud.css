@@ -1,0 +1,68 @@
+/* components/hud —— 顶部 HUD：品牌、系统状态、四个功能按钮 */
+/* ================= HUD ================= */
+.hud{position:fixed;z-index:60;pointer-events:none;}
+.hud-top{top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 34px;}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:#bcd7ef;}
+.brand-mark{
+  position:relative;width:20px;height:20px;border-radius:50%;
+  border:1px solid rgba(95,242,255,.55);
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 0 12px rgba(95,242,255,.25);
+}
+.brand-mark::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed rgba(255,79,216,.55);animation:spin 7s linear infinite;}
+.brand-mark i{width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+.brand-text{font-weight:600;}
+.brand-text em{font-style:normal;color:var(--magenta);margin:0 1px;}
+.brand-sub{font-size:9px;letter-spacing:.24em;color:var(--dim-2);border-left:1px solid var(--line);padding-left:12px;}
+.hud-right{display:flex;align-items:center;gap:8px;pointer-events:auto;}
+.sys{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:#7fe0c8;margin-right:8px;}
+.sys .dot{width:5px;height:5px;border-radius:50%;background:#59ffc0;box-shadow:0 0 8px #59ffc0;animation:pulse 2s ease-in-out infinite;}
+.hbtn{
+  width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(120,200,255,.04);border:1px solid var(--line);color:#9fc4e4;
+  transition:.3s var(--ease-soft);
+}
+.hbtn svg{width:15px;height:15px;}
+.hbtn:hover{color:#04121a;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 22px rgba(95,242,255,.5);}
+.hbtn.is-on{color:var(--cyan);border-color:rgba(95,242,255,.6);box-shadow:0 0 16px rgba(95,242,255,.24) inset;}
+
+.section-label{
+  position:fixed;left:34px;bottom:26px;z-index:60;
+  font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim-2);
+  pointer-events:none;transition:color .4s;
+}
+.section-label b{color:var(--dim);font-weight:400;}
+.progress{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(120,200,255,.08);z-index:62;pointer-events:none;}
+.progress i{display:block;height:100%;width:11%;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--magenta));box-shadow:0 0 14px rgba(95,242,255,.6);transition:width .7s var(--ease);}
+.pager{
+  position:fixed;right:70px;bottom:20px;z-index:60;display:flex;align-items:baseline;gap:6px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim-2);pointer-events:none;
+}
+.pager b{font-size:17px;font-weight:500;color:var(--ink);}
+.pager em{font-style:normal;}
+.hint{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:#8fb3d2;
+  padding:8px 18px;border:1px solid rgba(95,242,255,.18);background:rgba(4,10,20,.5);
+  backdrop-filter:blur(8px);transition:opacity .6s,transform .6s;pointer-events:none;
+}
+.hint.hide{opacity:0;transform:translate(-50%,10px);}
+.hint-arrow{color:var(--cyan);animation:nudge 1.8s ease-in-out infinite;}
+
+.dotnav{
+  position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;align-items:flex-end;gap:15px;
+}
+.dotnav button{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  width:34px;height:10px;padding:0;border:0;background:none;
+}
+.dotnav button i{display:block;width:11px;height:2px;background:rgba(150,200,255,.28);transition:.4s var(--ease);}
+.dotnav button.is-on i{width:26px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);}
+.dotnav button span{
+  position:absolute;right:40px;white-space:nowrap;font-family:var(--mono);font-size:9px;
+  letter-spacing:.24em;color:var(--dim);opacity:0;transform:translateX(6px);transition:.3s;
+}
+.dotnav button:hover span{opacity:1;transform:none;}
+.dotnav button:hover i{background:var(--cyan);}

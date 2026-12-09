@@ -1,0 +1,52 @@
+/* slides/energy —— 第 2 屏 燃料 / 能量密度 */
+/* ================= SLIDE 1 · ENERGY ================= */
+.energy-grid{
+  display:grid;grid-template-columns:1.5fr .92fr;gap:clamp(26px,4.5vw,72px);
+  align-items:end;margin-top:clamp(20px,3.4vh,42px);
+}
+.bars{
+  position:relative;display:flex;align-items:flex-end;gap:clamp(12px,2.2vw,38px);
+  height:clamp(230px,38vh,380px);padding-bottom:58px;
+}
+.bar{flex:1;min-width:0;display:grid;grid-template-rows:auto 1fr auto;height:100%;justify-items:center;align-items:end;}
+.bar-value{
+  display:flex;align-items:baseline;gap:4px;margin-bottom:10px;white-space:nowrap;
+  font-family:var(--mono);color:#dff6ff;transition:opacity .6s;
+}
+.bar-value b{font-size:clamp(15px,1.5vw,23px);font-weight:500;letter-spacing:-.02em;}
+.bar-value span{font-size:8px;letter-spacing:.14em;color:var(--dim-2);}
+.bar-track{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;border-bottom:1px solid rgba(120,200,255,.12);}
+.bar-track i{
+  display:block;width:100%;height:var(--h,0%);
+  background:linear-gradient(180deg,rgba(95,242,255,.95),rgba(95,242,255,.12));
+  box-shadow:0 -6px 34px rgba(95,242,255,.35);
+  transition:height 1.5s var(--ease);
+}
+.bar-name{
+  margin-top:12px;font-size:11px;letter-spacing:.1em;color:#c6d9ec;
+  display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap;
+}
+.bar-name small{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--dim-2);}
+.bar-oil .bar-track i{background:linear-gradient(180deg,rgba(157,125,255,.9),rgba(157,125,255,.1));box-shadow:0 -6px 30px rgba(157,125,255,.3);}
+.bar-uranium .bar-track i{background:linear-gradient(180deg,rgba(95,242,255,.9),rgba(0,120,180,.12));}
+.bar-fusion .bar-track i{
+  background:linear-gradient(180deg,#fff 0%,var(--cyan) 22%,var(--violet) 62%,var(--magenta) 100%);
+  box-shadow:0 -10px 60px rgba(255,79,216,.45),0 -2px 30px rgba(95,242,255,.6);
+}
+.bar-fusion .bar-value b{color:#fff;text-shadow:0 0 22px rgba(255,79,216,.65);}
+.bars-axis{
+  position:absolute;left:0;bottom:22px;font-family:var(--mono);font-size:8px;
+  letter-spacing:.24em;color:#40556d;
+}
+.energy-side{display:flex;flex-direction:column;gap:14px;padding-bottom:6px;}
+.stat-card{
+  position:relative;padding:clamp(16px,1.8vw,24px);
+  border:1px solid var(--line);border-left:2px solid rgba(95,242,255,.55);
+  background:linear-gradient(120deg,rgba(18,30,52,.62),rgba(6,10,18,.25));
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);
+}
+.stat-tag{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--dim-2);}
+.stat-big{font-family:var(--mono);font-size:clamp(26px,2.4vw,36px);line-height:1.1;color:#eafcff;margin:6px 0 6px;letter-spacing:-.03em;}
+.stat-big small{font-size:.42em;color:var(--cyan);letter-spacing:.1em;}
+.stat-card p{margin:0;font-size:12.5px;line-height:1.85;color:#98adc6;font-weight:300;}
+.stat-card p b{color:#dff6ff;font-weight:500;}

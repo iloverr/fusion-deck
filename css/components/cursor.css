@@ -1,0 +1,15 @@
+/* components/cursor —— 自绘光标 */
+/* ================= CURSOR ================= */
+.cursor{
+  position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 30px rgba(95,242,255,.6);
+  z-index:300;pointer-events:none;transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+}
+.cursor-ring{
+  position:fixed;left:0;top:0;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(95,242,255,.5);z-index:299;pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width .3s,height .3s,border-color .3s,background .3s;
+}
+.cursor-ring.is-hover{width:52px;height:52px;background:rgba(95,242,255,.08);border-color:rgba(95,242,255,.9);}

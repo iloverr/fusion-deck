@@ -1,0 +1,21 @@
+/* slides/inertial —— 第 5 屏 另一条路 / 惯性约束 */
+/* ================= SLIDE 4: INERTIAL ================= */
+.laser-stage{
+  position:relative;justify-self:center;align-self:center;
+  width:min(50vw,620px);aspect-ratio:1/1;
+}
+.laser-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.laser-stage .drag-hint{bottom:2%;}
+
+.inertial-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;}
+.istat{
+  padding:14px 16px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(6,16,26,.72),rgba(4,9,16,.42));
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+}
+.istat small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:rgba(95,122,149,.95);}
+.istat b{display:block;margin:8px 0 6px;font-family:var(--mono);font-size:clamp(17px,1.6vw,22px);font-weight:600;letter-spacing:.02em;color:#e9f8ff;}
+.istat span{display:block;font-size:11.5px;line-height:1.75;color:var(--muted,#8fa6bd);}
+.istat-hot{border-color:rgba(255,79,216,.34);}
+.istat-hot b{background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.istat-hot small{color:rgba(255,140,220,.9);}

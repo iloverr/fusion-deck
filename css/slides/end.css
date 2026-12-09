@@ -1,0 +1,28 @@
+/* slides/end —— 第 12 屏 尾声（夕阳） */
+/* ================= SLIDE 8 · END ================= */
+.slide-end{padding:0;}
+.sunset-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+.slide-end::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,4,10,.94) 0%,rgba(3,4,10,.58) 26%,rgba(3,4,10,.16) 50%,rgba(3,4,10,.24) 66%,rgba(3,4,10,.86) 100%);
+}
+.end-wrap{position:relative;text-align:center;z-index:3;max-width:1050px;}
+.end-wrap::before{
+  content:"";position:absolute;inset:-12% -8%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(4,2,12,.82),rgba(4,2,12,.62) 58%,rgba(4,2,12,0));
+  filter:blur(14px);
+}
+.end-wrap .kicker{justify-content:center;}
+.end-title{margin:24px 0 0;font-size:clamp(36px,5.2vw,80px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 26px rgba(0,0,0,.7),0 0 70px rgba(6,0,16,.85);}
+.end-title em{
+  font-style:normal;
+  background:linear-gradient(96deg,var(--amber),#ff8a3d 38%,var(--magenta) 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 34px rgba(255,120,60,.35));
+}
+.end-lead{margin:26px auto 0;max-width:52ch;font-size:clamp(13px,1.1vw,17px);line-height:2;color:#d3dff0;font-weight:300;text-shadow:0 1px 18px rgba(0,0,0,.85);}
+.end-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:clamp(26px,4.4vh,46px);}
+.credits{
+  margin-top:clamp(28px,5vh,54px);font-family:var(--mono);font-size:8.5px;line-height:2;
+  letter-spacing:.08em;color:#7c8ea4;
+}
