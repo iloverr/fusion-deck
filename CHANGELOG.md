@@ -1,5 +1,45 @@
 # 更新日志
 
+## [2.0] — 2026-12-09
+
+组件化改造版（任务书 2）：从「5 个文件的单页脚本」升级为 **Vue 3 组件化 + 生命周期日志**的工程结构，
+视觉与交互保持不变，零构建、`file://` 双击仍可直接运行。
+
+### 组件化（任务书要求 ① ②）
+- 引入本地 `vendor/vue.global.prod.js`（Vue 3.5.13），`index.html` 只保留挂载点 `#app`、内联 GLSL 与 script/style 清单
+- 12 个 `section.slide` 拆成 `js/slides/Slide00Cover.js … Slide11Finale.js`，每屏一个组件、统一使用 `SlideMixin`
+- 新增 7 个结构/面板组件：`AppRoot`、`SlideStage`、`HudBar`、`DeckNav`、`OverviewPanel`、`LogPanel`、`CursorFX`
+- 新增 `js/data/slides.data.js`（12 屏元信息 + 开机日志文案）、`js/slide-mixin.js`、`js/fx-effects.js`、`js/main.js`（只做创建/注册/挂载）
+- 通信规范：props 向下（`index/active/open/logs/favorites`），$emit 向上（`goto/next/toggle-fav/close/clear/export` 等）；`DeckStore` 管中央状态，`goTo` 是唯一翻页入口
+- 保留 `window.FX`（Canvas/WebGL）与 `window.FusionAudio`（WebAudio）两个命令式模块，由 `AppRoot.mounted` 接管初始化；`window.Deck` 兼容层保持不变，验收脚本无需改写
+
+### 生命周期日志（任务书要求 ③）
+- 新增 `js/logger.js`（`window.LifecycleLog`）：create / open / update / destroy 四类事件，字段含时间戳、类型、组件、说明；最多 400 条，写入即持久化到 `localStorage`（`fusion-deck.lifecycle.v1`）
+- 覆盖点：`SlideMixin` 的 mounted/beforeUnmount（12 屏 open/destroy）、`AppRoot` 的 created/mounted/beforeUnmount、`BootScreen`/`CursorFX` 的清理、`DeckStore.goTo`、`OverviewPanel` 的搜索/筛选/收藏、`LogPanel`、`Slide08Lawson` 的滑杆 watch
+- 新增日志面板（`L` 键或右上按钮）：按类型过滤、`v-for` 渲染、`v-if` 空状态、清空、导出 Markdown
+- 新总览：`v-model` 搜索 + radio「全部 / 已收藏」+ 收藏星标 + `v-if` 空状态
+
+### 样式与结构（任务书要求 ②）
+- `css/main.css`（923 行）按职责拆成 `css/base.css`、`css/components/*`（8 个）、`css/slides/*`（12 个）、`css/responsive.css`，顺序与拆分前等价
+- 新增 `css/components/panels.css`（总览工具条与日志面板）
+
+### 工具与文档
+- 新增 `tools/log-export.mjs`：CDP 驱动一次真实交互后导出 `lifecycle-log.md` 与 `screenshot.png`
+- 新增 `ai-log.md`、`debug-log.md`、`git-log.txt`；README 重写（设计理念、组件结构、数据流、生命周期日志设计、技术元素表、分工、提交材料索引）
+- `docs/` 五篇代码解读各补一节「2.0 组件化迁移对照」，更新其中过时的行数与文件路径
+
+### 修复
+- `.boot.done` 补 `pointer-events:none`：修复开机淡出的 0.9 s 内全屏遮罩吞掉第一次点击的回归（详见 `debug-log.md` 案例 1）
+- `window.Deck.sound` 改为惰性 getter：修复 `store.js` 先于 `audio.js` 加载导致音效验收脚本拿到 `null`、12 页电平全 0 的问题（案例 2）
+
+### 验收
+- 1600×900 / 390×844 各 12 屏：`errors=[]`、无横向溢出
+- act：点击 0→1、→ 2、滚轮 3、总览开合、data-goto→5
+- law-check：默认 1.00 / BELOW THRESHOLD；τ=3 → 3.00 / IGNITION，点滑杆不翻页
+- audio-check：12 页峰值 0.074–0.138，zap 0.114
+- log-export：34 条日志（create 8 / open 19 / update 6 / destroy 1），`storedBytes≈3.4 KB`（含一次完整开机 + 翻页/总览/收藏交互）
+
+
 ## [1.0] — 2026-12-02
 
 内容扩充版：9 屏 → **12 屏**，新增两个可交互科普页和一张技术趋势图，补齐文档与验收工具。

@@ -1,0 +1,105 @@
+* 3fba0cd  2026-12-09  feat: 引入 Vue 3 组件化重构（12 屏组件 + DeckStore + 生命周期日志）| 
+|  css/components/panels.css      | 108 +++++++
+|  index.html                     | 493 +++-----------------------------
+|  js/components/AppRoot.js       | 262 +++++++++++++++++
+|  js/components/BootScreen.js    |  58 ++++
+|  js/components/CursorFX.js      |  88 ++++++
+|  js/components/DeckNav.js       |  45 +++
+|  js/components/HudBar.js        |  44 +++
+|  js/components/LogPanel.js      |  72 +++++
+|  js/components/OverviewPanel.js |  92 ++++++
+|  js/components/SlideStage.js    |  34 +++
+|  js/core.js                     | 589 ---------------------------------------
+|  js/data/slides.data.js         |  45 +++
+|  js/fx-effects.js               |  95 +++++++
+|  js/logger.js                   | 108 +++++++
+|  js/main.js                     |  36 +++
+|  js/slide-mixin.js              |  36 +++
+|  js/slides/Slide00Cover.js      |  37 +++
+|  js/slides/Slide01Fuel.js       |  60 ++++
+|  js/slides/Slide02Principle.js  |  46 +++
+|  js/slides/Slide03Tokamak.js    |  36 +++
+|  js/slides/Slide04Inertial.js   |  48 ++++
+|  js/slides/Slide05East.js       |  42 +++
+|  js/slides/Slide06World.js      |  34 +++
+|  js/slides/Slide07Challenges.js |  52 ++++
+|  js/slides/Slide08Lawson.js     |  97 +++++++
+|  js/slides/Slide09Why.js        |  50 ++++
+|  js/slides/Slide10Roadmap.js    |  35 +++
+|  js/slides/Slide11Finale.js     |  29 ++
+|  js/store.js                    | 159 +++++++++++
+|  tools/log-export.mjs           | 104 +++++++
+|  vendor/vue.global.prod.js      |   9 +
+|  31 files changed, 1997 insertions(+), 1046 deletions(-)
+
+* fdb8dde  2026-12-09  refactor: 按职责拆分全局样式为 base/components/slides/responsive| 
+|  css/base.css                  |  84 ++++
+|  css/components/boot.css       |  25 ++
+|  css/components/cursor.css     |  15 +
+|  css/components/deck.css       |  85 ++++
+|  css/components/fx.css         |  29 ++
+|  css/components/hud.css        |  68 +++
+|  css/components/overview.css   |  24 ++
+|  css/components/sound-hint.css |  15 +
+|  css/main.css                  | 923 ----------------------------------------
+|  css/responsive.css            |  80 ++++
+|  css/slides/challenges.css     |  31 ++
+|  css/slides/cover.css          |  56 +++
+|  css/slides/east.css           |  37 ++
+|  css/slides/end.css            |  28 ++
+|  css/slides/energy.css         |  52 +++
+|  css/slides/globe.css          |  22 +
+|  css/slides/inertial.css       |  21 +
+|  css/slides/lawson.css         |  74 ++++
+|  css/slides/principle.css      |  50 +++
+|  css/slides/timeline.css       |  29 ++
+|  css/slides/tokamak.css        |  29 ++
+|  css/slides/why.css            |  71 ++++
+|  index.html                    |  22 +-
+|  23 files changed, 946 insertions(+), 924 deletions(-)
+
+* 3e3ee13  2026-12-02  1.0：扩充到 12 屏（惯性约束 / 劳森判据 / 为什么是现在）+ 五人分工文档与验收工具| 
+|  CHANGELOG.md                  |  28 ++++
+|  README.md                     | 121 ++++++++++++-----
+|  css/main.css                  | 166 +++++++++++++++++++++++
+|  docs/01-整体架构与翻页内核.md | 147 ++++++++++++++++++++
+|  docs/02-交互与事件系统.md     | 146 ++++++++++++++++++++
+|  docs/03-视觉渲染管线.md       | 139 +++++++++++++++++++
+|  docs/04-声音引擎.md           | 110 +++++++++++++++
+|  docs/05-工程工具链与验收.md   | 134 ++++++++++++++++++
+|  docs/img/cover.png            | Bin 0 -> 910440 bytes
+|  index.html                    | 152 ++++++++++++++++++---
+|  js/core.js                    |  70 ++++++++++
+|  js/visuals.js                 | 293 +++++++++++++++++++++++++++++++++++++++-
+|  tools/act.mjs                 |   2 +-
+|  tools/law-check.mjs           |  46 +++++++
+|  14 files changed, 1500 insertions(+), 54 deletions(-)
+
+* 677d215  2026-12-02  0.5：声音引擎重制（更多音效 + 整体音量上调）| 
+|  CHANGELOG.md          |  21 +++
+|  README.md             |   4 +-
+|  css/main.css          |  15 ++
+|  index.html            |   4 +-
+|  js/audio.js           | 394 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  js/core.js            | 173 +++++++++------------
+|  tools/audio-check.mjs | 121 +++++++++++++++
+|  7 files changed, 631 insertions(+), 101 deletions(-)
+
+* a8703d6  2026-12-02  版本 0.1：FUSION/DECK · 人造太阳科普网页  
+   .gitignore     |  10 +
+   CHANGELOG.md   |  21 ++
+   README.md      |  57 ++++
+   css/main.css   | 742 +++++++++++++++++++++++++++++++++++++++++++++
+   index.html     | 460 ++++++++++++++++++++++++++++
+   js/core.js     | 544 +++++++++++++++++++++++++++++++++
+   js/visuals.js  | 891 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+   tools/act.mjs  |  44 +++
+   tools/shot.mjs | 127 ++++++++
+   tools/stop.mjs |   4 +
+   10 files changed, 2900 insertions(+)
+
+------------------------------------------------------------------
+3 次提交路线图（本次 2.0 改造）
+  1) fdb8dde  refactor: 按职责拆分全局样式为 base/components/slides/responsive
+  2) 3fba0cd  feat: 引入 Vue 3 组件化重构（12 屏组件 + DeckStore + 生命周期日志）
+  3) 本提交   docs: 补充 2.0 设计文档、生命周期日志导出与排错复盘
