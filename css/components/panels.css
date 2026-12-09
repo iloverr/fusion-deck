@@ -1,0 +1,108 @@
+/* ==========================================================================
+   panels.css —— 总览面板（升级版）与生命周期日志面板
+   这两个面板是 v2.0 组件化改造新增的界面：总览加了搜索 + 收藏筛选，日志面板把
+   localStorage 里的生命周期日志直接 v-for 渲染出来。样式单独成文件，不塞进 main.css。
+   ========================================================================== */
+
+/* ---------- 总览面板里的工具栏 ---------- */
+.ov-tools{
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  margin:0 0 clamp(20px,3vh,30px);
+}
+.ov-search{
+  flex:1 1 260px;min-width:200px;padding:11px 14px;
+  background:rgba(8,14,26,.85);border:1px solid var(--line);
+  color:#dcecff;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  outline:none;transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+.ov-search::placeholder{color:#5d7691;}
+.ov-search:focus{border-color:rgba(95,242,255,.6);box-shadow:0 0 0 3px rgba(95,242,255,.08);}
+
+.ov-filter{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  padding:8px 13px;border:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#8ca6bf;
+  transition:.3s var(--ease);user-select:none;
+}
+.ov-filter input{position:absolute;opacity:0;pointer-events:none;}
+.ov-filter span::before{
+  content:"";display:inline-block;width:6px;height:6px;margin-right:8px;
+  border:1px solid rgba(140,166,191,.65);border-radius:50%;vertical-align:middle;
+  transition:.25s var(--ease);
+}
+.ov-filter:has(input:checked){border-color:rgba(95,242,255,.6);color:var(--cyan);background:rgba(95,242,255,.07);}
+.ov-filter:has(input:checked) span::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(95,242,255,.8);}
+.ov-count{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#6d879f;}
+
+/* ---------- 总览卡片：按钮化 + 收藏星标 ---------- */
+.ov-card{width:100%;font:inherit;color:inherit;cursor:pointer;}
+.ov-card .ov-no,.ov-card .ov-title,.ov-card .ov-desc{display:block;}
+.ov-card.is-fav{border-color:rgba(255,200,87,.45);}
+.ov-star{
+  position:absolute;right:14px;bottom:12px;z-index:2;
+  font-size:15px;line-height:1;color:#3c5470;transition:.25s var(--ease);
+}
+.ov-star:hover{color:var(--amber);transform:scale(1.18);}
+.ov-star.on{color:var(--amber);text-shadow:0 0 14px rgba(255,200,87,.75);}
+.ov-empty{
+  grid-column:1 / -1;margin:0;padding:60px 10px;text-align:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#6d879f;
+}
+
+/* ---------- 生命周期日志面板 ---------- */
+.log-panel{
+  position:fixed;inset:0;z-index:96;padding:clamp(50px,7vh,92px) clamp(24px,6vw,96px);
+  background:rgba(2,4,10,.93);backdrop-filter:blur(22px);
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s;
+  overflow:auto;display:flex;flex-direction:column;
+}
+.log-panel.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease),visibility 0s;}
+.lp-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.lp-count{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#6d879f;}
+.lp-btn{
+  padding:8px 14px;border:1px solid var(--line);background:rgba(10,18,32,.8);
+  color:#a8c3dd;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  cursor:pointer;transition:.3s var(--ease);
+}
+.lp-btn:hover{border-color:rgba(95,242,255,.6);color:#04121a;background:var(--cyan);}
+
+.lp-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+.lp-row{
+  display:grid;grid-template-columns:112px 62px 138px 1fr;gap:14px;align-items:baseline;
+  padding:9px 6px;border-bottom:1px solid rgba(95,242,255,.07);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;
+  transition:background .25s var(--ease);
+}
+.lp-row:hover{background:rgba(95,242,255,.045);}
+.lp-row time{color:#677f97;white-space:nowrap;}
+.lp-type{
+  font-size:9px;letter-spacing:.14em;text-align:center;padding:2px 0;
+  border:1px solid currentColor;border-radius:2px;opacity:.95;
+}
+.lp-type.t-create{color:#6ee7ff;}
+.lp-type.t-open{color:#7dffbd;}
+.lp-type.t-update{color:var(--amber);}
+.lp-type.t-destroy{color:#ff7fd9;}
+.lp-row strong{color:#bcd4ea;font-weight:600;}
+.lp-row span{color:#8ea9c2;line-height:1.65;}
+.lp-empty,.lp-tip{
+  margin:18px 0 0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#6d879f;
+}
+.lp-tip{margin-top:auto;padding-top:22px;color:#54697f;line-height:1.9;}
+
+/* ---------- 小屏适配 ---------- */
+@media (max-width:820px){
+  .ov-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .lp-row{grid-template-columns:84px 54px 1fr;grid-template-areas:"t y c" "m m m";row-gap:4px;}
+  .lp-row time{grid-area:t;}
+  .lp-type{grid-area:y;}
+  .lp-row strong{grid-area:c;}
+  .lp-row span{grid-area:m;color:#8aa4bd;}
+  .log-panel{padding-top:64px;}
+}
+@media (max-width:560px){
+  .ov-grid{grid-template-columns:1fr;}
+  .ov-tools{gap:9px;}
+  .ov-search{flex:1 1 100%;}
+  .ov-count{margin-left:0;}
+}
