@@ -153,6 +153,7 @@ css/
 | [docs/03-视觉渲染管线.md](docs/03-视觉渲染管线.md) | 王琦鉴 | 单 rAF 循环、WebGL raymarch、Canvas 模块注册表 → 渲染层不变，由 `AppRoot.mounted` 接管 init |
 | [docs/04-声音引擎.md](docs/04-声音引擎.md) | 孙嘉乐 | WebAudio 信号链、环境层/运动层/反馈层 → 接入点变为 `DeckStore.goTo` 与 `Slide08Lawson` 的 watch |
 | [docs/05-工程工具链与验收.md](docs/05-工程工具链与验收.md) | 杨龙宇 | CDP 截图与回归脚本、验收清单 → 新增 `tools/log-export.mjs` 与组件化验收项 |
+| [docs/06-Vue核心代码详解.md](docs/06-Vue核心代码详解.md) | 王泽中 | 2.0 新增：Vue 层全部源码摘录（index.html / main / logger / store / mixin / 7 个结构组件 / 12 屏示例），逐段注释 + 通信与生命周期对照表 + 现场问答 |
 
 ## 提交材料索引（任务书 2）
 
